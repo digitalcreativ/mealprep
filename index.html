@@ -1,0 +1,713 @@
+<title>High-Protein-Meal-Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Kochbuch-Seiten als Web – dicke schwarze Linien wie im Druck, Kategorie-Farben als Orientierung, Ansichten per #hash */
+:root {
+  --paper: #f6f5f1;
+  --card: #ffffff;
+  --ink: #161615;
+  --muted: #5f5d57;
+  --rule: #161615;
+  --line: #dcd9d0;
+  --bar: #161615;
+  --bar-ink: #f6f5f1;
+  --fr: #f0b48e;  --fr-ink: #7a4a2e;  --fr-soft: #fbe8dc;
+  --hg: #a8d3c4;  --hg-ink: #2f5d50;  --hg-soft: #e3f1ec;
+  --sn: #c9bedf;  --sn-ink: #4f4470;  --sn-soft: #ece7f4;
+  --star: #c98a1b;
+  --focus: #2f5d50;
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141513; --card: #1d1f1c; --ink: #ecebe6; --muted: #a7a59d; --rule: #ecebe6; --line: #34362f;
+    --bar: #ecebe6; --bar-ink: #141513;
+    --fr: #b97a55; --fr-ink: #f3c3a4; --fr-soft: #2c211b;
+    --hg: #5e9584; --hg-ink: #a8d9c8; --hg-soft: #19261f;
+    --sn: #8a7cae; --sn-ink: #d2c8ec; --sn-soft: #231f2e;
+    --star: #e5aa3c; --focus: #a8d9c8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141513; --card: #1d1f1c; --ink: #ecebe6; --muted: #a7a59d; --rule: #ecebe6; --line: #34362f;
+  --bar: #ecebe6; --bar-ink: #141513;
+  --fr: #b97a55; --fr-ink: #f3c3a4; --fr-soft: #2c211b;
+  --hg: #5e9584; --hg-ink: #a8d9c8; --hg-soft: #19261f;
+  --sn: #8a7cae; --sn-ink: #d2c8ec; --sn-soft: #231f2e;
+  --star: #e5aa3c; --focus: #a8d9c8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.08; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 700 12px/1.2 var(--f-body); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.rule { height: 6px; background: var(--rule); border: 0; margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Kopfzeile */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.brand { font: 800 17px/1 var(--f-display); text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
+.brand span { color: var(--muted); font-weight: 500; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 4px; }
+.nav a[aria-current="page"] { background: var(--bar); color: var(--bar-ink); }
+.nav a:hover:not([aria-current="page"]) { background: var(--line); }
+
+main { padding-bottom: 64px; }
+.view { display: grid; gap: 40px; padding-top: 28px; }
+
+/* Titelseite */
+.cover { display: grid; gap: 22px; }
+.cover-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 14px; }
+.cover h1 { font-size: clamp(44px, 9vw, 104px); font-weight: 900; letter-spacing: -.035em; line-height: .92; }
+.cover .lead { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+.strip img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); }
+.counts button { all: unset; cursor: pointer; padding: 16px 18px 18px; display: grid; gap: 2px; }
+.counts button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.counts b { font: 900 clamp(40px, 7vw, 72px)/1 var(--f-display); }
+.counts span { font-weight: 700; font-size: 14px; }
+.counts button:hover span { text-decoration: underline; }
+.c-fr { background: var(--fr); color: #2b1a10; }
+.c-hg { background: var(--hg); color: #12231d; }
+.c-sn { background: var(--sn); color: #1d1730; }
+.author { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+.author p { max-width: 60ch; color: var(--muted); }
+.author strong { font: 800 18px var(--f-display); }
+
+/* Rezeptliste */
+.section-head { display: grid; gap: 14px; }
+.section-head h2 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 800; letter-spacing: -.02em; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px solid var(--ink); background: transparent; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.field { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.field select, .field input { border: 1.5px solid var(--line); background: var(--card); border-radius: 6px; padding: 6px 10px; min-width: 0; }
+.field input { width: 190px; max-width: 100%; }
+.tools .grow { margin-left: auto; }
+.result-note { font-size: 14px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px 18px; }
+.card { text-decoration: none; display: grid; grid-template-rows: auto 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(0,0,0,.45); }
+.card .ph { position: relative; aspect-ratio: 4 / 3; background: var(--line); }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; }
+.card .tag { position: absolute; left: 10px; top: 10px; }
+.card .body { padding: 12px 14px 14px; display: grid; gap: 8px; align-content: start; border-top: 5px solid var(--cat); }
+.card h3 { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.card .meta b { color: var(--ink); font-size: 16px; }
+.tag { display: inline-block; font: 700 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 6px 8px; border-radius: 3px; background: var(--cat); color: #161615; }
+.k-fr { --cat: var(--fr); --cat-ink: var(--fr-ink); --cat-soft: var(--fr-soft); }
+.k-hg { --cat: var(--hg); --cat-ink: var(--hg-ink); --cat-soft: var(--hg-soft); }
+.k-sn { --cat: var(--sn); --cat-ink: var(--sn-ink); --cat-soft: var(--sn-soft); }
+
+.stars { display: inline-flex; gap: 1px; color: var(--star); line-height: 0; }
+.stars svg { width: 16px; height: 16px; }
+.stars.big svg { width: 24px; height: 24px; }
+
+.empty { padding: 28px; border: 1.5px dashed var(--line); border-radius: 6px; text-align: center; color: var(--muted); }
+
+/* Tabelle */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 700 12px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.r, th.r { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+td a { font-weight: 600; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.catbar { width: 6px; padding: 0; background: var(--cat); }
+.note { font-size: 13px; color: var(--muted); }
+
+/* Rezeptseite */
+.crumbs { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.r-hero { position: relative; border-radius: 6px; overflow: hidden; background: var(--line); }
+.r-hero img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
+.r-hero .tag { position: absolute; left: 14px; bottom: 14px; font-size: 12px; padding: 8px 10px; }
+.r-title { display: grid; gap: 8px; }
+.r-title .row { display: flex; justify-content: space-between; align-items: start; gap: 12px 20px; flex-wrap: wrap; }
+.r-title h1 { font-size: clamp(32px, 5.5vw, 56px); font-weight: 900; letter-spacing: -.03em; }
+.r-title .sub { font-style: italic; color: var(--muted); font-size: 18px; }
+.info { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 6px solid var(--rule); border-bottom: 1px solid var(--line); }
+.info div { padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.info div + div { border-left: 1px solid var(--line); }
+.info .eyebrow { color: var(--cat-ink); }
+.info p { font-size: 14px; }
+
+.r-main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 22px; align-items: start; }
+.ingr { background: var(--cat-soft); border-radius: 6px; padding: 20px 22px 22px; display: grid; gap: 14px; }
+.ingr-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ingr-head h2 { font-size: 24px; font-weight: 800; color: var(--cat-ink); text-transform: uppercase; letter-spacing: .01em; }
+.scale { display: inline-flex; border: 1.5px solid var(--cat-ink); border-radius: 999px; overflow: hidden; }
+.scale button { border: 0; background: transparent; padding: 4px 11px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--cat-ink); }
+.scale button[aria-pressed="true"] { background: var(--cat-ink); color: var(--cat-soft); }
+.yield { font-size: 14px; color: var(--muted); }
+.ingr h3 { font: 700 13px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--cat-ink); margin-top: 4px; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.checklist label { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; cursor: pointer; padding: 4px 0; }
+.checklist input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--cat-ink); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+.scaled-note { font-size: 13px; color: var(--muted); }
+
+.side { display: grid; gap: 14px; }
+.side .dish { border-radius: 6px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.macros { background: var(--bar); color: var(--bar-ink); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; }
+.macros .eyebrow { color: inherit; opacity: .75; }
+.macros dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+.macros dt { font-size: 12px; opacity: .75; order: 2; }
+.macros dd { margin: 0; font: 800 24px/1 var(--f-display); order: 1; }
+.macros div { display: flex; flex-direction: column; gap: 4px; }
+.macros .ratio { font-size: 13px; opacity: .8; border-top: 1px solid currentColor; padding-top: 8px; }
+
+.steps-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; border-bottom: 6px solid var(--rule); padding-bottom: 10px; }
+.steps-head h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+.wake { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.wake input { width: 18px; height: 18px; accent-color: var(--cat-ink); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 6px 14px; padding: 20px 0; border-bottom: 1px solid var(--line); align-content: start; }
+.step .n { font: 900 34px/1 var(--f-display); color: var(--cat-ink); }
+.step h3 { font: 800 15px/1.3 var(--f-body); letter-spacing: .05em; text-transform: uppercase; align-self: center; }
+.step ul { grid-column: 2; margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.step .done { grid-column: 2; justify-self: start; font-size: 13px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; color: var(--muted); }
+.step .done input { accent-color: var(--cat-ink); }
+.step.is-done ul { opacity: .45; }
+
+.mp { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 18px 24px; background: var(--cat); color: #161615; border-radius: 6px; padding: 18px; align-items: start; }
+.mp.noimg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mp img { width: 150px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.mp h2 { font: 800 14px var(--f-body); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.mp h3 { font: 700 15px var(--f-body); margin-bottom: 4px; }
+.mp p { font-size: 15px; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pager a { text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+.pager a:hover { background: var(--ink); color: var(--paper); }
+.pager a:hover .eyebrow { color: inherit; }
+.pager .next { text-align: right; }
+.pager b { font: 800 17px var(--f-display); }
+
+/* Theorie & Vorwort */
+.prose { max-width: 68ch; display: grid; gap: 14px; }
+.prose p { font-size: 17px; }
+.page-title { display: grid; gap: 8px; border-bottom: 6px solid var(--rule); padding-bottom: 14px; }
+.page-title h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 900; letter-spacing: -.03em; }
+.t-block { display: grid; gap: 18px; padding-top: 6px; }
+.t-block > h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+.t-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+.t-cols h3 { font: 800 13px var(--f-body); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.t-cols ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.figures div { background: var(--card); padding: 16px; display: grid; gap: 4px; align-content: start; }
+.figures b { font: 900 clamp(28px, 4vw, 40px)/1 var(--f-display); }
+.figures span { font-size: 14px; }
+.figures small { font-size: 12px; color: var(--muted); }
+.figures .hl { background: var(--bar); color: var(--bar-ink); }
+.figures .hl small { color: inherit; opacity: .75; }
+.src { font-size: 12px; color: var(--muted); }
+
+.calc { background: var(--hg-soft); border-radius: 6px; padding: 18px 20px; display: grid; gap: 12px; }
+.calc h3 { font: 800 18px var(--f-display); }
+.calc .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.calc label { font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.calc input[type=number] { width: 92px; border: 1.5px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--card); }
+.calc output { font: 900 34px/1 var(--f-display); }
+.calc .out { display: flex; gap: 22px; flex-wrap: wrap; }
+.calc .out div { display: grid; gap: 2px; }
+.calc .out span { font-size: 13px; color: var(--muted); }
+
+.legend { background: var(--bar); color: var(--bar-ink); border-radius: 6px; padding: 18px 20px; display: grid; gap: 10px; max-width: 68ch; }
+.legend ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.legend li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
+.legend .stars { color: var(--star); }
+
+footer { border-top: 1px solid var(--line); padding-block: 20px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .r-main { grid-template-columns: 1fr; }
+  .side .dish { aspect-ratio: 4 / 3; }
+  .steps { grid-template-columns: 1fr; }
+  .mp { grid-template-columns: 1fr 1fr; }
+  .mp img { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; }
+  .t-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .info { grid-template-columns: 1fr 1fr; }
+  .info div:nth-child(3) { border-left: 0; }
+  .info div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .r-hero img { aspect-ratio: 4 / 3; }
+  .figures { grid-template-columns: 1fr; }
+  .mp, .mp.noimg { grid-template-columns: 1fr; }
+  .macros dd { font-size: 20px; }
+  .tools .grow { margin-left: 0; }
+  .field input { width: 100%; }
+  .counts button { padding: 12px; }
+  .counts span { font-size: 12px; }
+  .nav a { padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">High-Protein-Meal-Prep <span>· Tim Bürgisser</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#" data-nav="home">Rezepte</a>
+      <a href="#uebersicht" data-nav="uebersicht">Übersicht</a>
+      <a href="#theorie" data-nav="theorie">Theorie</a>
+      <a href="#vorwort" data-nav="vorwort">Vorwort</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer><div class="wrap">High-Protein-Meal-Prep · Maturaarbeit 2026 von Tim Bürgisser · Alle Rezepte selbst gekocht, gegessen und bewertet.</div></footer>
+
+<script>
+const RECIPES = [{"id":1,"page":8,"title":"Overnight Protein Oats","subtitle":"Cremiges Protein-Frühstück zum Vorbereiten","category":"Frühstück","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 20 Min."},{"label":"Ziehen","value":"Über Nacht im Kühlschrank"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["240 g Haferflocken","800 g Skyr oder Magerquark","400 ml Milch","400 g Beeren","40 g Chiasamen","60 g Vanille-Proteinpulver","2-4 TL Honig","Zimt"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"450","protein":"39 g","fett":"9 g","kh":"46 g"},"steps":[{"n":"01","title":"ZUTATEN VERMISCHEN","text":["Hände waschen. Haferflocken, Skyr, Chiasamen, Proteinpulver, Schüssel, Löffel und 4 Meal-Prep-Behälter bereitstellen. Frische Beeren kurz abspülen und abtropfen lassen.","Haferflocken, Skyr oder Magerquark, Chiasamen und Proteinpulver in die Schüssel geben und 1-2 Minuten gründlich vermischen, bis keine Klumpen mehr zu sehen sind.","Honig und etwas Zimt dazugeben und nochmals verrühren. Die Masse sollte dick und cremig sein."]},{"n":"02","title":"ABFÜLLEN","text":["Die Beeren gleichmässig auf die 4 Meal-Prep-Behälter oder Gläser verteilen. Sie bilden den Boden und bleiben so schön saftig.","Die Haferflocken-Mischung gleichmässig auf die Behälter aufteilen und leicht andrücken. Die Behälter nur etwa zu 2/3 (66 %) füllen, damit später noch Platz für die Milch bleibt."]},{"n":"03","title":"KÜHL LAGERN","text":["Behälter fest verschliessen und im Kühlschrank aufbewahren.","Die Milch noch nicht hinzufügen. Ohne Flüssigkeit bleibt die Mischung länger frisch und die Haferflocken werden nicht matschig."]},{"n":"04","title":"MILCH & ÜBER NACHT ZIEHEN","text":["Am Vorabend vor dem Verzehr pro Portion etwa 100 ml Milch hinzufügen.","Alles gut verrühren, bis keine trockenen Stellen mehr zu sehen sind, und über Nacht im Kühlschrank ziehen lassen. Haferflocken und Chiasamen nehmen die Milch auf und werden cremig.","Am nächsten Morgen direkt geniessen oder im Behälter mitnehmen."]}],"mealprep":{"title":"Meal-Prep & Auftauen","store":"Die Behälter ohne Milch im Kühlschrank lagern. Pro Portion erst am Vorabend etwa 100 ml Milch dazugeben.","label2":"Auftauen","text2":"Falls eingefroren, am Vortag aus dem Gefrierschrank nehmen und in den Kühlschrank stellen. Am Vorabend die Milch hinzugeben und über Nacht im Kühlschrank lassen."},"stars":3.5,"img":{"gericht":"img/r01-gericht.jpg","zutaten":"img/r01-zutaten.jpg"}},{"id":2,"page":10,"title":"Frühstücks-Burritos","subtitle":"Herzhaftes Protein-Frühstück zum Mitnehmen","category":"Frühstück","info":[{"label":"Portionen","value":"4 Burritos"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Anrösten","value":"Kurz in der Pfanne anrösten"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Burritos","ingredients":[{"title":null,"items":["4 Vollkorn-Wraps","6 Eier","200 g mageres Hackfleisch","100 g neutraler, geriebener Käse","1 Paprika","1 Zwiebel","Frische Kräuter (z. B. Petersilie, Schnittlauch oder Koriander)","Salz","Pfeffer","Paprikapulver","Fleischgewürz","Scharfe Sauce, z. B. Sriracha (nach Bedarf)"]}],"macroLabel":"Makros pro Burrito","macros":{"kcal":"460","protein":"36 g","fett":"20 g","kh":"34 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Zutaten, Pfanne, Schüssel und Pfannenwender bereitstellen.","Paprika und Zwiebel in kleine Würfel schneiden (ca. 0,5 cm), damit sie in der Pfanne schnell weich werden. Frische Kräuter fein hacken. Käse reiben, falls er nicht schon gerieben ist.","Eier in eine Schüssel aufschlagen, Schalenstücke mit einem Löffel herausfischen und mit einer Gabel verquirlen, bis Eigelb und Eiweiss gleichmässig vermischt sind."]},{"n":"02","title":"ANBRATEN","text":["Eine grosse Pfanne bei mittlerer Hitze erhitzen. Paprika und Zwiebel hineingeben und unter Rühren 4-5 Minuten anbraten, bis die Zwiebel glasig und die Paprika weich ist.","Hackfleisch zum Gemüse geben und mit dem Pfannenwender in kleine Stücke zerteilen. Unter gelegentlichem Rühren 5-6 Minuten braten, bis es überall braun ist und nichts Rosafarbenes mehr zu sehen ist. Mit Fleischgewürz würzen."]},{"n":"03","title":"EIER STOCKEN LASSEN","text":["Die verquirlten Eier gleichmässig über das Hackfleisch und das Gemüse giessen. Hitze auf mittlere Stufe stellen.","Eier etwa 3-4 Minuten stocken lassen. Dabei alle 30 Sekunden mit dem Pfannenwender von aussen nach innen schieben, bis die Masse fest ist, aber noch leicht glänzt. Nicht zu lange braten, sonst wird das Ei trocken.","Frische Kräuter dazugeben und mit Salz, Pfeffer und Paprikapulver würzen. Alles kurz durchmischen und die Pfanne vom Herd nehmen."]},{"n":"04","title":"FÜLLEN, ROLLEN & ANRÖSTEN","text":["Wraps auf ein Brett legen und bei Bedarf kurz erwärmen, damit sie nicht reissen. Die Masse in der Mitte verteilen, den geriebenen Käse darüber streuen und bei Bedarf scharfe Sauce (z. B. Sriracha) dazugeben.","Seiten einschlagen und die Wraps von unten fest einrollen. Mit der Naht nach unten in einer Pfanne 1-2 Minuten pro Seite anrösten, bis sie goldbraun sind, oder direkt für das Meal Prep verpacken."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Burritos vollständig abkühlen lassen, einzeln verpacken und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank legen.","label2":"Aufwärmen","text2":"Kurz in der Pfanne anrösten, bis der Wrap knusprig und die Füllung heiss ist. Scharfe Sauce erst beim Essen dazugeben."},"stars":5,"img":{"gericht":"img/r02-gericht.jpg","zutaten":"img/r02-zutaten.jpg","box":"img/r02-box.jpg"}},{"id":3,"page":12,"title":"Protein Pancakes","subtitle":"Fluffige Pancakes aus dem Mixer, Teig zum Vorbereiten","category":"Frühstück","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 25 Min."},{"label":"Ausbacken","value":"Beidseitig goldbraun in der Pfanne"},{"label":"Mealprep","value":"Teig im Kühlschrank aufbewahren"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["200 g Haferflocken","4 Eier","300 g Magerquark","2 Bananen","2 TL Backpulver","60 g Proteinpulver (Vanille oder Neutral)","Zimt","Etwas Öl für die Pfanne","Beeren oder Skyr als Topping"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"508","protein":"36 g","fett":"19 g","kh":"47 g"},"steps":[{"n":"01","title":"VORBEREITEN & MIXEN","text":["Hände waschen. Zutaten, Mixer, Spritzflasche oder Shake-Becher mit Ausguss und einen Löffel bereitstellen. Bananen schälen und grob in Stücke brechen.","Haferflocken, Eier, Magerquark, Bananen, Backpulver, Proteinpulver und etwas Zimt in den Mixer geben.","Alles 1-2 Minuten zu einem glatten Teig mixen. Er sollte dickflüssig sein und langsam vom Löffel fliessen, ohne sichtbare Haferflocken- oder Bananenstücke."]},{"n":"02","title":"ABFÜLLEN & LAGERN","text":["Den Teig in die Spritzflasche oder den Shake-Becher mit Ausguss abfüllen. Nicht ganz bis zum Rand füllen, damit sich der Deckel gut schliessen lässt.","Die Flasche fest verschliessen und im Kühlschrank aufbewahren. Vor dem Gebrauch kurz schütteln, damit sich der Teig wieder vermischt."]},{"n":"03","title":"AUSBACKEN","text":["Vor dem Verzehr oder am Vorabend die gewünschte Portion Teig bereitstellen. Eine Pfanne bei mittlerer Hitze erhitzen und mit wenig Öl leicht einfetten.","Den Teig in kleinen Kreisen (ca. 8-10 cm) in die Pfanne spritzen und 2-3 Minuten backen, bis die Oberfläche Blasen wirft und die Ränder fest sind.","Mit dem Pfannenwender wenden und 1-2 Minuten weiterbacken, bis beide Seiten goldbraun sind."]},{"n":"04","title":"SERVIEREN","text":["Die fertigen Pancakes auf einem Teller stapeln.","Mit Beeren oder Skyr als Topping servieren und frisch geniessen. Der restliche Teig bleibt in der Flasche im Kühlschrank."]}],"mealprep":{"title":"Meal-Prep & Zubereiten","store":"Den Teig in einer verschlossenen Spritzflasche oder einem Shake-Becher im Kühlschrank aufbewahren.","label2":"Zubereiten","text2":"Vor dem Verzehr oder am Vorabend die gewünschte Portion Teig in eine leicht gefettete Pfanne geben und beidseitig goldbraun ausbacken."},"stars":4,"img":{"gericht":"img/r03-gericht.jpg","zutaten":"img/r03-zutaten.jpg"}},{"id":4,"page":14,"title":"Chorizo-Ei-Muffins mit Feta und Cheddar","subtitle":"Herzhafter Protein-Snack zum Vorbereiten","category":"Frühstück","info":[{"label":"Portionen","value":"12 Muffins = 6 Portionen"},{"label":"Zeit","value":"ca. 40 Min."},{"label":"Backen","value":"18-22 Min. bei 160 °C Umluft"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 12 Muffins","ingredients":[{"title":null,"items":["12 Eier","80 ml Milch","1 TL geräuchertes Paprikapulver","1 TL Knoblauchpulver","1 Prise Salz und 1 Prise Pfeffer","180 g spanische Chorizo, fein gewürfelt","150 g Cherrytomaten, halbiert","80 g Feta, zerbröselt","100 g geriebener Cheddar","etwas Olivenöl zum Anbraten"]}],"macroLabel":"Makros pro Muffin","macros":{"kcal":"220","protein":"14 g","fett":"17-18 g","kh":"ca. 2 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen und alle Zutaten auf die Arbeitsfläche stellen.","Schneiden: Chorizo in ganz kleine Würfel schneiden, etwa so gross wie ein Fingernagel. Jede Cherrytomate in zwei Hälften schneiden. Feta mit den Fingern zerbröseln.","Eiermischung machen: 12 Eier in eine grosse Schüssel schlagen und Schalenstücke mit einem Löffel herausfischen. Milch, Paprikapulver, Knoblauchpulver, Salz und Pfeffer dazugeben. Mit dem Schneebesen rühren, bis die Masse überall gleich gelb-orange aussieht. Schüssel zur Seite stellen."]},{"n":"02","title":"ANBRATEN","text":["Chorizo braten: Pfanne auf mittlere Hitze stellen, Chorizo ohne Öl hineingeben und 3-4 Minuten rühren, bis rotes Fett austritt und die Ränder knusprig sind. Chorizo auf einen Teller legen. Das Fett nicht wegschütten, in ein Schälchen giessen. Du brauchst es gleich.","Tomaten braten: Etwas Olivenöl in eine zweite Pfanne geben (mittlere Hitze). Tomaten mit der Schnittfläche nach unten hineinlegen und 2-3 Minuten in Ruhe lassen, bis die Unterseite braun ist.","Einmal wenden, noch 1 Minute braten und die Pfanne vom Herd nehmen."]},{"n":"03","title":"MUFFINS FÜLLEN","text":["Backofen auf 160 °C Umluft vorheizen.","Chorizo-Fett mit einem Pinsel oder Löffel in alle 12 Mulden der Muffinform streichen, auch an den Rändern.","In jede Mulde gleich viel Chorizo, Tomaten, Feta und etwa die Hälfte vom Cheddar geben.","Eiermischung noch einmal kurz umrühren und gleichmässig in die Mulden giessen. Jede Mulde nur etwa ¾ voll füllen, denn die Muffins gehen beim Backen auf.","Den restlichen Cheddar obendrauf streuen."]},{"n":"04","title":"BACKEN","text":["Form in die Mitte des Ofens schieben und 18-22 Minuten backen. Fertig, wenn das Ei fest, die Oberfläche goldbraun und der Käse geschmolzen ist. Die Mitte darf noch ein kleines bisschen wackeln. Form mit Ofenhandschuhen herausnehmen.","Muffins 5 Minuten in der Form ruhen lassen.","Mit einem Messer vorsichtig am Rand jeder Mulde entlangfahren und die Muffins herausheben.","Fertig!"]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Die 12 Muffins auf 4 Behälter aufteilen (3 Muffins pro Behälter). Diese dann je nach Verzehrdatum auf Kühlschrank und Gefrierer aufteilen.","label2":"Aufwärmen im Airfryer","text2":"Aus dem Kühlschrank: 8-10 Min. bei 180 °C. Gefroren: 25 Min. bei 160 °C, halbiert 10-12 Min."},"stars":4.5,"img":{"gericht":"img/r04-gericht.jpg","zutaten":"img/r04-zutaten.jpg","box":"img/r04-box.jpg"}},{"id":5,"page":16,"title":"Schinken-Käse-Scones","subtitle":"Herzhafte Scones mit Skyr, ideal zum Vorbereiten","category":"Frühstück","info":[{"label":"Portionen","value":"4 Portionen (8 Scones)"},{"label":"Zeit","value":"ca. 45 Min."},{"label":"Backen","value":"18-20 Min. im Ofen bei 200 °C"},{"label":"Mealprep","value":"Im Kühlschrank ca. 3 Tage haltbar"}],"yield_":"für 8 Scones","ingredients":[{"title":null,"items":["300 g Mehl","1 TL Rohrzucker","1 TL Salz","Etwas gemahlener schwarzer Pfeffer","12 g Backpulver","2-3 g Natron","1 Ei","120 g Skyr","50 ml Milch","120 g ungesalzene Butter, sehr kalt","110 g geriebener Cheddar","150 g Schinken, klein gewürfelt","30 g Frühlingszwiebeln, fein geschnitten","Etwas Mehl für die Arbeitsfläche","Optional: Käse, Schinken, Schnittlauch zum Bestreuen"]}],"macroLabel":"Makros pro Portion (2 Scones)","macros":{"kcal":"705","protein":"28 g","fett":"38 g","kh":"62 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Zutaten abwiegen. Ein grosses Backblech mit Backpapier auslegen und die Butter ca. 10 Minuten ins Gefrierfach legen, damit sie sehr kalt wird.","Mehl, Rohrzucker, Salz, Pfeffer, Backpulver und Natron in einer grossen Schüssel gut vermischen, damit sich Backpulver und Natron gleichmässig verteilen.","Ei in einer separaten Schüssel mit einer Gabel verquirlen, bis Eigelb und Eiweiss vermischt sind."]},{"n":"02","title":"TEIG ANSETZEN","text":["Skyr und Milch zum Ei geben und gut verrühren. Die feuchten Zutaten zu den trockenen geben und mit einem Teigschaber zu einem leicht klebrigen Teig vermengen. Nicht zu lange rühren.","Die kalte Butter direkt in den Teig reiben und vorsichtig einarbeiten, sodass noch kleine Butterstücke sichtbar bleiben.","Käse, Schinken und Frühlingszwiebeln dazugeben und unterheben."]},{"n":"03","title":"FORMEN & SCHNEIDEN","text":["Backofen auf 200 °C Ober-/Unterhitze oder 180 °C Umluft vorheizen.","Die Arbeitsfläche leicht bemehlen und den Teig darauf zu einer Kugel formen. Von beiden Seiten leicht bemehlen und mit den Händen zu einem Kreis von ca. 20 cm Durchmesser formen.","Den Teigkreis in 8 gleich grosse Dreiecke schneiden und die Scones mit ausreichend Abstand auf das Backblech legen."]},{"n":"04","title":"BACKEN & ABKÜHLEN","text":["Nach Belieben mit zusätzlichem Käse, Schinken und Schnittlauch bestreuen.","Ca. 18-20 Minuten backen, bis die Scones goldbraun sind.","Vor dem Servieren ca. 5 Minuten abkühlen lassen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Im Kühlschrank ca. 3 Tage haltbar. Am besten luftdicht verpacken.","label2":"Aufwärmen","text2":"Vor dem Essen kurz im Backofen oder im Airfryer aufwärmen."},"stars":3.5,"img":{"gericht":"img/r05-gericht.jpg","zutaten":"img/r05-zutaten.jpg","box":"img/r05-box.jpg"}},{"id":6,"page":18,"title":"Gyros Teller","subtitle":"Poulet-Gyros mit Tzatziki und knusprigen Kartoffeln","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 45 Min."},{"label":"Airfryer","value":"25 Min. bei 190 °C für die Kartoffeln"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g Pouletbrust","300 g Kartoffeln","1 Gurke","250 g griechischer Joghurt","1 Knoblauchzehe","Zitronensaft","Tomaten","rote Zwiebel","Salz & Pfeffer","Gyros-Gewürz für das Fleisch: 2 EL Olivenöl, 1 TL Paprikapulver, 1 TL Knoblauchpulver, 1 TL Zwiebelpulver, 1 TL Kreuzkümmel, ½ TL Oregano, ½ TL Korianderpulver","Gewürz für die Kartoffeln: 1 TL Salz, 1 TL Paprika, 2 TL Olivenöl"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"425","protein":"42 g","fett":"11 g","kh":"18 g"},"steps":[{"n":"01","title":"VORBEREITEN & WÜRZEN","text":["Hände waschen. Schneidebrett, scharfes Messer, Schüsseln, Reibe, Pfanne und Airfryer bereitstellen. Das Pouletfleisch 60-90 Minuten ins Gefrierfach legen, damit es leicht anfriert und sich später sauber in dünne Streifen schneiden lässt.","Das angefrorene Fleisch in dünne Streifen schneiden (ca. 0,5 cm) und in eine Schüssel geben.","Olivenöl, Paprikapulver, Knoblauchpulver, Zwiebelpulver, Kreuzkümmel, Oregano, Korianderpulver, Salz und Pfeffer dazugeben und alles vermengen, bis jeder Streifen bedeckt ist."]},{"n":"02","title":"KARTOFFELN BACKEN","text":["Die Kartoffeln in Pommes-Form (ca. 1 cm dicke Stäbchen) schneiden, ins Wasserbad geben und schütteln, dann abgiessen und gut trocken tupfen.","Mit 1 TL Salz, 1 TL Paprika und 2 TL Olivenöl würzen und im Airfryer bei 190 °C 25 Minuten backen.","Dabei 2-3 Mal durchschütteln, bis sie goldbraun und knusprig sind."]},{"n":"03","title":"FLEISCH ANBRATEN","text":["Eine grosse Pfanne bei mittlerer bis hoher Hitze erhitzen und die Fleischstreifen hineingeben, ohne die Pfanne zu überfüllen.","Unter gelegentlichem Wenden 5-7 Minuten braten, bis das Fleisch überall goldbraun und durchgegart ist und innen nichts Rosafarbenes mehr zu sehen ist. Danach die Pfanne vom Herd nehmen."]},{"n":"04","title":"TZATZIKI & ANRICHTEN","text":["Knoblauch und Gurke klein reiben und die Gurke leicht ausdrücken. Joghurt mit Knoblauch, Gurke und Zitronensaft zu Tzatziki verrühren und mit Salz und Pfeffer abschmecken.","Tomaten und rote Zwiebel in Scheiben bzw. dünne Ringe schneiden.","Fleisch, Kartoffeln, Tomaten und Zwiebel in 4 Boxen verteilen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Alles vollständig abkühlen lassen und die Boxen verschliessen. Das Tzatziki am besten separat in einem kleinen Gefäss lagern.","label2":"Aufwärmen","text2":"Fleisch und Kartoffeln in der Mikrowelle oder im Airfryer erhitzen, bis sie durch und durch heiss sind. Tzatziki erst danach dazugeben."},"stars":4.5,"img":{"gericht":"img/r06-gericht.jpg","zutaten":"img/r06-zutaten.jpg"}},{"id":7,"page":20,"title":"Thunfisch-Pasta","subtitle":"Cremige Joghurt-Pasta mit Thunfisch und Cherrytomaten","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Kochen","value":"Pasta nach Packungsanleitung al dente"},{"label":"Mealprep","value":"Im Kühlschrank aufbewahren"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["350 g Proteinpasta","3 Dosen Thunfisch","250 g griechischer Joghurt","250-300 g Cherrytomaten","2 EL Tomatenmark","Saft einer halben Zitrone","Frisches Basilikum","Salz und Pfeffer"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"570","protein":"56 g","fett":"10 g","kh":"53 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen grossen Topf, ein Sieb, eine Schüssel, Schneidebrett und Messer bereitstellen.","Thunfisch in ein Sieb geben und gründlich abtropfen lassen, bei Bedarf mit einem Löffel leicht andrücken, damit die Flüssigkeit ablaufen kann.","Cherrytomaten waschen und je nach Grösse halbieren oder vierteln. Basilikum fein schneiden."]},{"n":"02","title":"PASTA KOCHEN","text":["Einen grossen Topf mit Salzwasser zum Kochen bringen. Die Proteinpasta nach Packungsanleitung al dente kochen, sie soll noch leichten Biss haben.","Kurz vor Ende der Kochzeit etwa 100 ml Pastawasser abschöpfen.","Die Pasta anschliessend abgiessen und zurück in den warmen Topf geben."]},{"n":"03","title":"JOGHURTSAUCE","text":["Den griechischen Joghurt mit Zitronensaft, Salz, Pfeffer und fein geschnittenem Basilikum zu einer cremigen Sauce verrühren.","2 EL Tomatenmark in 2 EL Pastawasser auflösen und gut verrühren, bis keine Klumpen mehr da sind.","Das aufgelöste Tomatenmark zur Joghurtsauce geben und glatt unterrühren."]},{"n":"04","title":"MISCHEN & SERVIEREN","text":["Thunfisch und Cherrytomaten zur Pasta geben und bei niedriger Hitze nur kurz erwärmen.","Den Topf von der Herdplatte nehmen und die Joghurtsauce unterrühren. Nach Bedarf etwas Pastawasser dazugeben, bis die Sauce die gewünschte cremige Konsistenz erreicht.","Pasta nochmals abschmecken und sofort servieren oder in Boxen abpacken. Die Sauce nicht mehr aufkochen, damit der Joghurt cremig bleibt."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Pasta vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum im Kühlschrank aufbewahren.","label2":"Aufwärmen","text2":"Eine Portion kurz in der Mikrowelle erwärmen und gut umrühren. Nicht zu stark erhitzen, damit die Joghurtsauce cremig bleibt."},"stars":3,"img":{"gericht":"img/r07-gericht.jpg","zutaten":"img/r07-zutaten.jpg"}},{"id":8,"page":22,"title":"Crispy Chicken mit Mac & Cheese","subtitle":"Knuspriges Panko-Hähnchen mit cremiger Protein-Pasta","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 45 Min."},{"label":"Anbraten","value":"Goldbraun in der Pfanne braten"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":"Crispy Chicken","items":["700 g Hähnchenbrust","6 g Zwiebelpulver","6 g Knoblauchpulver","6 g geräuchertes Paprikapulver","90 g Panko-Paniermehl","2 Eier","Öl zum Anbraten","Salz & Pfeffer"]},{"title":"High-Protein Mac & Cheese","items":["300 g High-Protein-Pasta","300 ml fettarme Milch","75 g Cheddar, gerieben","50 g Light-Mozzarella, gerieben","3 Scheiben Light-Schmelzkäse","15 g Senf","Salz & Pfeffer"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"770","protein":"69 g","fett":"25 g","kh":"54 g"},"steps":[{"n":"01","title":"VORBEREITEN & PASTA KOCHEN","text":["Hände waschen. Einen grossen Topf mit Salzwasser zum Kochen bringen und die Pasta nach Packungsanweisung kochen, jedoch 1 Minute früher abgiessen. Vor dem Abgiessen ca. 120 ml Kochwasser aufbewahren.","Die Hähnchenbrust längs halbieren und bei Bedarf mit einem Fleischklopfer oder einer Pfanne auf eine gleichmässige Dicke bringen, damit sie überall gleich schnell gar wird.","Zwiebelpulver, Knoblauchpulver, geräuchertes Paprikapulver, Salz und Pfeffer in einer Schüssel vermischen. Das Hähnchen dazugeben und gleichmässig mit den Gewürzen bedecken."]},{"n":"02","title":"PANIEREN","text":["Die Eier in einer Schüssel mit einer Gabel verquirlen, bis Eigelb und Eiweiss vermischt sind. Das Panko-Paniermehl in eine zweite, flache Schüssel geben.","Jedes Hähnchenstück zuerst durch das Ei ziehen und kurz abtropfen lassen, dann fest in die Panko-Brösel drücken und wenden, bis es rundum vollständig paniert ist. Auf einen Teller legen."]},{"n":"03","title":"ANBRATEN","text":["Eine grosse Pfanne bei mittlerer bis hoher Hitze erhitzen und so viel Öl hineingeben, dass der Boden bedeckt ist. Das Öl ist heiss genug, wenn ein Brösel sofort zu brutzeln beginnt.","Die panierten Hähnchenstücke vorsichtig hineinlegen (nicht überfüllen) und pro Seite ca. 4-5 Minuten goldbraun anbraten, dabei nur einmal wenden.","Fertig, wenn die Kruste goldbraun und knusprig ist und die Kerntemperatur 74 °C erreicht hat."]},{"n":"04","title":"KÄSESAUCE & ANRICHTEN","text":["Eine grosse Pfanne auf mittlere Hitze stellen und die Milch erwärmen, bis sie dampft, ohne sie zum Kochen zu bringen. Cheddar, Mozzarella und Schmelzkäsescheiben dazugeben und unter Rühren schmelzen lassen, bis eine glatte Käsesauce entsteht.","Senf unterrühren und mit Salz und Pfeffer abschmecken. Die abgegossene Pasta zur Sauce geben und alles gut vermengen. Ist die Sauce zu dick, etwas vom aufgehobenen Kochwasser dazugeben.","Mac & Cheese auf 4 Meal-Prep-Behälter verteilen und das knusprige Hähnchen dazulegen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Mac & Cheese und Hähnchen vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Das Hähnchen danach kurz in der Pfanne aufknuspern. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":5,"img":{"gericht":"img/r08-gericht.jpg","zutaten":"img/r08-zutaten.jpg"}},{"id":9,"page":24,"title":"Chili con Carne","subtitle":"Herzhafter Eintopf mit viel Protein zum Vorkochen","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 45 Min."},{"label":"Kochen","value":"20-30 Min. köcheln lassen"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g mageres Rinderhackfleisch","400 g Kidneybohnen","1 Dose Mais","400 g gehackte Tomaten","1 Zwiebel","2 Knoblauchzehen","1 rote Paprika","4 EL Tomatenmark","200 ml Rinderbrühe","Paprikapulver","Chilipulver","Kreuzkümmel","Salz und Pfeffer"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"525","protein":"44 g","fett":"16 g","kh":"30 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen grossen Topf, Schneidebrett, Messer, Kochlöffel und ein Sieb bereitstellen.","Zwiebel schälen und in kleine Würfel schneiden (ca. 0,5 cm). Knoblauchzehen schälen und fein hacken. Paprika halbieren, Kerne und weisse Innenwände entfernen und in Würfel von etwa 1 cm schneiden.","Kidneybohnen und Mais in ein Sieb giessen, kurz unter kaltem Wasser abspülen und gut abtropfen lassen."]},{"n":"02","title":"ANBRATEN","text":["Den Topf bei mittlerer bis hoher Hitze erhitzen. Zwiebel und Knoblauch 2-3 Minuten anbraten, bis die Zwiebel glasig ist. Dabei ständig rühren, damit der Knoblauch nicht verbrennt.","Hackfleisch dazugeben und mit dem Kochlöffel in kleine Krümel zerteilen. Unter gelegentlichem Rühren 6-8 Minuten braten, bis es überall braun ist und nichts Rosafarbenes mehr zu sehen ist.","Paprika dazugeben und 3-4 Minuten mitbraten, bis sie leicht weich wird."]},{"n":"03","title":"SAUCE ANSETZEN","text":["Tomatenmark dazugeben und 1 Minute unter ständigem Rühren mitrösten, bis es dunkler wird und aromatisch riecht. So verliert es seinen säuerlichen Geschmack.","Gehackte Tomaten, Kidneybohnen, Mais und Rinderbrühe dazugeben. Mit Paprikapulver, Chilipulver, Kreuzkümmel, Salz und Pfeffer würzen.","Alles gut verrühren und unter Rühren zum Kochen bringen, bis die Flüssigkeit zu blubbern beginnt."]},{"n":"04","title":"KÖCHELN & ABSCHMECKEN","text":["Hitze auf niedrige Stufe reduzieren und das Chili 20-30 Minuten köcheln lassen. Gelegentlich umrühren, damit nichts am Topfboden ansetzt. Den Deckel halb auflegen, damit nicht zu viel Flüssigkeit verdampft.","Fertig, wenn die Sauce leicht eingedickt ist und das Fleisch zart schmeckt. Vor dem Servieren abschmecken und bei Bedarf mit Salz, Pfeffer oder Chilipulver nachwürzen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Chili vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion im Topf unter Rühren erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4,"img":{"gericht":"img/r09-gericht.jpg","zutaten":"img/r09-zutaten.jpg"}},{"id":10,"page":26,"title":"Lamb Cutlets mit Dip","subtitle":"Zarte Lammkoteletts mit würzigem Joghurt-Dip","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Grillen","value":"3:30 Min. pro Seite bei 240 °C"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":"Lamm","items":["800 g Lammkoteletts","15 ml Olivenöl"]},{"title":"Gewürzmischung","items":["10 g geräuchertes Paprikapulver, 10 g Kreuzkümmel","8 g Knoblauchpulver, 4 g Zwiebelpulver","1 g Cayennepfeffer oder Chilipulver, Salz & Pfeffer"]},{"title":"Gewürzjoghurt","items":["200 g griechischer Joghurt, Saft von ¼ Zitrone","2 g frische Minze, 2 g frische Petersilie (gehackt)","Salz & Pfeffer"]},{"title":"Garnitur","items":["Frische Minze"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"550","protein":"43 g","fett":"40 g","kh":"3 g"},"steps":[{"n":"01","title":"VORBEREITEN & WÜRZEN","text":["Hände waschen. Eine grosse Schüssel, einen kleinen Teller, Zange und Grill bereitstellen.","Paprikapulver, Kreuzkümmel, Knoblauchpulver, Zwiebelpulver, Cayennepfeffer, Salz und Pfeffer in einer kleinen Schüssel zu einer Gewürzmischung vermengen.","Zwei Drittel der Gewürzmischung mit dem Olivenöl zu den Lammkoteletts geben und alles vermischen, bis jedes Kotelett rundum bedeckt ist. Das letzte Drittel der Gewürzmischung für den Joghurt beiseitestellen."]},{"n":"02","title":"GRILLEN","text":["Den Grill auf ca. 240 °C vorheizen.","Die Lammkoteletts pro Seite ca. 3:30 Minuten grillieren, bei dickeren Koteletts auch etwas länger.","Dabei nur einmal wenden.","Fertig, wenn das Fleisch aussen schön gebräunt ist."]},{"n":"03","title":"RUHEN LASSEN & JOGHURT ANRÜHREN","text":["Die Lammkoteletts nach dem Grillieren 5 Minuten ruhen lassen, damit sich der Fleischsaft verteilt und das Fleisch saftig bleibt.","Joghurt, die restliche Gewürzmischung, Zitronensaft, gehackte Minze und gehackte Petersilie in einer Schüssel verrühren.","Mit Salz und Pfeffer abschmecken."]},{"n":"04","title":"ANRICHTEN & ABFÜLLEN","text":["Das Lamm mit dem Gewürzjoghurt servieren und den Rest auf 4 Meal-Prep-Behälter verteilen.","Mit frischer Minze garnieren."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Lamm vollständig abkühlen lassen und in Behälter füllen, den Gewürzjoghurt separat abfüllen. Je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen. Den Joghurt erst danach dazugeben."},"stars":3.5,"img":{"gericht":"img/r10-gericht.jpg","zutaten":"img/r10-zutaten.jpg"}},{"id":11,"page":28,"title":"Poulet-Kartoffel-Gratin","subtitle":"Cremiges Gratin mit zartem Poulet und Käsekruste","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 90 Min."},{"label":"Ofen","value":"45 Min. bei 200 °C Umluft"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":"Poulet","items":["900 g Pouletschenkel, ohne Knochen und Haut, gewürfelt","4 g Knoblauchpulver, 5 ml Olivenöl, Salz & Pfeffer"]},{"title":"Kartoffeln","items":["1 kg Kartoffeln, dünn geschnitten","Salz & Pfeffer"]},{"title":"Rahmsauce","items":["500 ml Vollrahm, 150 g Frischkäse Light","3 Knoblauchzehen, gerieben","2 g geräuchertes Paprikapulver, Salz & Pfeffer"]},{"title":"Käse-Topping","items":["120 g Mozzarella, gerieben","40 g Parmesan, gerieben"]},{"title":"Zum Servieren","items":["Frische Petersilie, gehackt"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"1'105","protein":"81 g","fett":"71 g","kh":"28 g"},"steps":[{"n":"01","title":"VORBEREITEN & WÜRZEN","text":["Hände waschen. Backofen auf 200 °C Umluft vorheizen.","Kartoffeln schälen und in dünne, gleichmässige Scheiben schneiden, damit sie alle gleichzeitig gar werden.","Pouletschenkel ohne Knochen und Haut in mundgerechte Würfel schneiden und mit Knoblauchpulver, Salz und Pfeffer würzen."]},{"n":"02","title":"ANBRATEN & SAUCE","text":["Das Olivenöl in einer Pfanne erhitzen und das Poulet 3-4 Minuten scharf anbraten, bis es leicht gebräunt ist.","Die Kartoffeln in eine Schüssel geben und mit Salz und Pfeffer würzen.","Für die Sauce Rahm, Frischkäse, geriebenen Knoblauch, Paprikapulver, Salz und Pfeffer zu einer glatten Sauce verrühren."]},{"n":"03","title":"SCHICHTEN","text":["Die Hälfte der Kartoffeln in einer grossen Auflaufform gleichmässig schichten.","Die Hälfte des Poulets darauf verteilen, dann die Hälfte der Sauce darübergeben und gleichmässig verstreichen.","Mit den restlichen Kartoffeln, dem restlichen Poulet und der restlichen Sauce wiederholen."]},{"n":"04","title":"BACKEN & ANRICHTEN","text":["Die Form mit Alufolie abdecken und 30 Minuten backen.","Folie entfernen, Mozzarella und Parmesan darauf verteilen und weitere 15 Minuten backen, bis der Käse goldbraun ist.","Das Gratin 10-15 Minuten ruhen lassen, mit Petersilie garnieren und in 4 Portionen aufteilen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Gratin vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4.5,"img":{"gericht":"img/r11-gericht.jpg","zutaten":"img/r11-zutaten.jpg"}},{"id":12,"page":30,"title":"Asia Wok","subtitle":"Schnelle Rindfleisch-Pfanne mit Nudeln und Gemüse","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Braten","value":"Heiss anbraten in der Pfanne"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g mageres Rindfleisch","300 g Nudeln","500 g Asia-Gemüse","3 EL Sojasauce","1 EL Sesamöl","Knoblauchpulver","Ingwerpulver","Chili, optional","Limettensaft","Wenig Butter","Öl zum Anbraten"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"680","protein":"49 g","fett":"22 g","kh":"63 g"},"steps":[{"n":"01","title":"VORBEREITEN & NUDELN KOCHEN","text":["Hände waschen. Grosse Pfanne oder Wok, Topf, Sieb, Schneidebrett, Messer und Pfannenwender bereitstellen.","Nudeln nach Packungsanleitung in einem Topf mit Wasser kochen, abgiessen und gut abtropfen lassen.","Das Rindfleisch quer zur Faser in dünne Streifen schneiden (ca. 0,5 cm dick), damit es beim Braten zart bleibt."]},{"n":"02","title":"FLEISCH ANBRATEN","text":["Pfanne oder Wok auf hoher Stufe richtig heiss werden lassen und etwas Öl hineingeben.","Jeweils 200 g Fleisch 1-2 Minuten (je nach Dicke der Streifen) in die heisse Pfanne geben und mehrmals wenden. Danach aus der Pfanne nehmen und den Vorgang mit dem restlichen Fleisch wiederholen.","Am Schluss das gesamte Fleisch mit etwas Butter wieder in die Pfanne geben."]},{"n":"03","title":"GEMÜSE MITBRATEN","text":["Das Asia-Gemüse zum Fleisch in die Pfanne geben und unter Rühren 4-5 Minuten mitbraten, bis es heiss, aber noch leicht knackig ist.","Hitze hoch halten und regelmässig umrühren, damit nichts anbrennt und das Gemüse nicht zu viel Wasser zieht."]},{"n":"04","title":"WÜRZEN & PORTIONIEREN","text":["Mit Sojasauce, Sesamöl, Knoblauchpulver, Ingwerpulver und Limettensaft würzen. Nach Wunsch etwas Chili dazugeben und abschmecken.","Nudeln dazugeben und alles gut vermengen oder die Nudeln separat in die Boxen füllen.","Alles gleichmässig auf 4 Boxen portionieren und vor dem Verschliessen abkühlen lassen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Wok vollständig abkühlen lassen, in Boxen füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Pfanne oder in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4.5,"img":{"gericht":"img/r12-gericht.jpg","zutaten":"img/r12-zutaten.jpg"}},{"id":13,"page":32,"title":"Vodka Rindfleisch Pasta","subtitle":"Penne mit Rinderhack in cremiger Wodka-Tomatensauce","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 40 Min."},{"label":"Penne","value":"1 Min. kürzer kochen als auf der Packung"},{"label":"Mealprep","value":"Pasta und Sauce getrennt, 3 Tage im Kühlschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g mageres Rinderhackfleisch","300 g Penne","15 ml Olivenöl","1 braune oder gelbe Zwiebel, fein gewürfelt","3 Knoblauchzehen, fein gehackt oder gepresst","1 g Chiliflocken","2 EL Tomatenmark","60 ml Wodka","300 g gehackte oder passierte Tomaten","160 ml Schlagsahne","50 g Parmesan, fein gerieben","Salz, grob gemahlener schwarzer Pfeffer","Salzwasser zum Kochen","Zum Servieren: zusätzlicher Parmesan, frische Basilikumblätter, Chiliflocken, schwarzer Pfeffer"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"725","protein":"47 g","fett":"29 g","kh":"63 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen grossen Topf, eine grosse, breite Pfanne, ein Sieb und einen Kochlöffel bereitstellen.","Zwiebel schälen und fein würfeln. Knoblauch schälen und fein hacken oder pressen.","Parmesan fein reiben und in zwei Portionen teilen: 30 g für die Sauce, 20 g für den Schluss."]},{"n":"02","title":"PENNE KOCHEN","text":["Den grossen Topf mit Salzwasser zum Kochen bringen. Die Penne hineingeben und eine Minute kürzer als auf der Verpackung angegeben kochen.","Vor dem Abgiessen etwa 250 ml Nudelwasser auffangen. Die Penne abgiessen und beiseitestellen.","Währenddessen direkt mit der Sauce weitermachen."]},{"n":"03","title":"FLEISCH & AROMEN","text":["Olivenöl in der Pfanne bei hoher Hitze erhitzen. Das Hackfleisch mit Salz und Pfeffer würzen und die ersten 2 Minuten nicht umrühren, damit sich eine kräftige Kruste bildet.","Das Fleisch zerteilen und weiterbraten, bis die Flüssigkeit verdampft und es gut gebräunt ist. An den Rand der Pfanne schieben.","Zwiebel daneben bei mittlerer Hitze ca. 3 Minuten weich dünsten, Knoblauch und Chiliflocken ca. 1 Minute mitbraten.","Tomatenmark ca. 2 Minuten unter Rühren rösten, bis es dunkler wird."]},{"n":"04","title":"SAUCE & MISCHEN","text":["Wodka dazugiessen, den Pfannenboden abschaben und 2-3 Minuten einkochen. Tomaten dazugeben, ca. 5 Minuten köcheln, dann 30 g Parmesan und Sahne einrühren und 3 Minuten sanft köcheln, bis die Sauce cremig ist.","Penne nur für 1 Portion zur Sauce geben, mit etwas Nudelwasser vermengen, 20 g Parmesan unterrühren und abschmecken.","Den Rest getrennt in die 2 Behälter füllen, so bleibt die Pasta fest."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Pasta und Sauce getrennt abkühlen lassen und in die 2 Behälter füllen. Luftdicht verschlossen im Kühlschrank ca. 3 Tage haltbar.","label2":"Aufwärmen","text2":"Pasta und Sauce mit einem kleinen Schuss Wasser oder Milch in der Mikrowelle oder in der Pfanne vollständig erhitzen."},"stars":5,"img":{"gericht":"img/r13-gericht.jpg","zutaten":"img/r13-zutaten.jpg"}},{"id":14,"page":34,"title":"Poulet-Curry mit Reis","subtitle":"Cremiges Kokos-Curry mit Poulet, Gemüse und Reis","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Kochen","value":"15-20 Min. köcheln lassen"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g Pouletbrust","300 g Reis","400 ml leichte Kokosmilch","400 g Gemüse, z. B. Erbsen, Brokkoli, Karotten","1 Zwiebel","1-2 EL Currypaste","Salz","Etwas Öl zum Anbraten"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"695","protein":"43 g","fett":"16 g","kh":"63 g"},"steps":[{"n":"01","title":"ZUSCHNEIDEN & REIS","text":["Hände waschen. Alle Zutaten, eine grosse Pfanne, einen Topf für den Reis, Schneidebrett und Messer bereitstellen.","Zuerst alles zuschneiden: Zwiebel schälen und in kleine Würfel schneiden, Pouletbrust in mundgerechte Stücke von ca. 2 cm schneiden, Gemüse in gleichmässige, kleine Stücke teilen.","Reis im Verhältnis 1 zu 1.5 mit Wasser aufsetzen und so kochen, dass er ungefähr gleichzeitig wie das Curry fertig wird."]},{"n":"02","title":"ANBRATEN","text":["Etwas Öl in der Pfanne bei mittlerer bis hoher Hitze erhitzen. Die Zwiebel 2-3 Minuten anbraten, bis sie glasig ist.","Poulet dazugeben und unter gelegentlichem Wenden 5-6 Minuten anbraten, bis es überall goldbraun ist und innen nicht mehr rosa.","Gemüse dazugeben und 2-3 Minuten mitbraten."]},{"n":"03","title":"CURRY ANSETZEN","text":["Currypaste dazugeben und 1 Minute unter ständigem Rühren mitrösten, bis es aromatisch riecht.","Kokosmilch dazugiessen und alles gut verrühren, damit sich die Currypaste gleichmässig auflöst.","Mit Salz abschmecken und unter Rühren kurz aufkochen lassen, bis die Sauce leicht blubbert."]},{"n":"04","title":"KÖCHELN & ABFÜLLEN","text":["Hitze reduzieren und das Curry 15-20 Minuten köcheln lassen. Gelegentlich umrühren. Fertig, wenn das Gemüse weich und die Sauce leicht eingedickt ist.","Reis und Curry nach Bedarf nochmals abschmecken, dann Reis und Curry gleichmässig in Boxen füllen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Curry und Reis vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle oder im Topf erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4,"img":{"gericht":"img/r14-gericht.jpg","zutaten":"img/r14-zutaten.jpg"}},{"id":15,"page":36,"title":"Honig-Knoblauch-Lachs","subtitle":"Mit Süsskartoffeln und Brokkoli","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 60 Min."},{"label":"Ofen","value":"40 Min. bei 200 °C für die Süsskartoffeln"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":"Lachs","items":["4 Lachsfilets à 200 g","½ TL Knoblauchpulver, ½ TL Paprikapulver","5 ml Olivenöl, Salz & Pfeffer"]},{"title":"Honig-Knoblauch-Sauce","items":["25 g Butter, 5 Knoblauchzehen","30 ml Brühe, 25 ml helle Sojasauce","Saft und Schale von ½ Zitrone","60 g Honig, Salz & Pfeffer"]},{"title":"Süsskartoffeln","items":["800 g Süsskartoffeln, 15 ml Olivenöl","Salz, Pfeffer, optional Paprika-/Knoblauchpulver"]},{"title":"Brokkoli","items":["600 g Brokkoli, 15 ml Erdnussöl","Salz, Pfeffer, optional Sesam"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"803","protein":"49 g","fett":"41 g","kh":"63 g"},"steps":[{"n":"01","title":"VORBEREITEN & SÜSSKARTOFFELN BACKEN","text":["Hände waschen. Ofen auf 200 °C (Umluft 180 °C) vorheizen, Backblech mit Backpapier auslegen.","Süsskartoffeln schälen und in ca. 2 cm grosse Würfel schneiden. Wichtig: alle Würfel gleich gross (1-2 cm) schneiden, sonst sind einige weicher als andere.","Mit 15 ml Olivenöl, Salz, Pfeffer und optional Paprikapulver vermengen, auf dem Blech verteilen und 40 Minuten backen, nach der Hälfte wenden. Fertig, wenn sie weich und leicht gebräunt sind."]},{"n":"02","title":"LACHS WÜRZEN & SAUCE ANSETZEN","text":["Lachsfilets in eine Schüssel geben und mit 5 ml Olivenöl, Knoblauchpulver, Paprikapulver, Salz und Pfeffer würzen.","Grosse Pfanne bei mittlerer bis hoher Hitze erhitzen, Butter schmelzen lassen und den gehackten Knoblauch 45 Sekunden unter Rühren anbraten.","Brühe, Sojasauce, Honig, Zitronensaft und Zitronenabrieb dazugeben und 1 Minute leicht köcheln lassen."]},{"n":"03","title":"LACHS BRATEN","text":["Die Lachsfilets mit der Hautseite nach unten in die Pfanne legen (sofern noch Haut vorhanden ist) und ca. 6 Minuten braten.","Vorsichtig wenden und ca. 1 weitere Minute braten, dabei mehrmals Sauce über den Lachs geben.","Fertig, wenn das Fleisch fast durchgegart ist.","Lachs aus der Pfanne nehmen und vor dem Portionieren ca. 5 Minuten ruhen lassen. Etwas Sauce für später aufbewahren."]},{"n":"04","title":"BROKKOLI BRATEN & ANRICHTEN","text":["Eine saubere Pfanne bei mittlerer bis hoher Hitze erhitzen, Erdnussöl und Brokkoliröschen hineingeben und 8-10 Minuten anbraten, dabei regelmässig wenden. Der Brokkoli soll weich sein, aber noch etwas Biss haben.","Mit Salz und Pfeffer abschmecken und optional mit Sesam bestreuen.","Süsskartoffeln und Brokkoli auf 4 Mealprep-Behälter verteilen, je ein Lachsfilet dazulegen und die restliche Honig-Knoblauch-Sauce darüber geben."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Alles vollständig abkühlen lassen, in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4,"img":{"gericht":"img/r15-gericht.jpg","zutaten":"img/r15-zutaten.jpg","box":"img/r15-box.jpg"}},{"id":16,"page":38,"title":"Tofu-Erdnuss-Nudel-Bowl","subtitle":"Knuspriger Tofu mit Gemüse, Nudeln und Erdnusssauce","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Anbraten","value":"Tofu knusprig in der Pfanne braten"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["600 g Tofu","300 g Nudeln (beliebige Sorte)","400 g Gemüse, z. B. Brokkoli, Karotten, Peperoni","3 EL Erdnussbutter","3 EL Sojasauce","Limettensaft","Knoblauch","Ingwer","Etwas Wasser für die Sauce","Salz, Pfeffer, Knoblauchpulver und Paprikapulver zum Würzen des Tofus"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"720","protein":"36 g","fett":"32 g","kh":"69 g"},"steps":[{"n":"01","title":"TOFU VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen Topf, eine grosse Pfanne, eine Schüssel, Schneidebrett und Messer bereitstellen.","Tofu aus der Verpackung nehmen, in ein Küchentuch wickeln und mit einem schweren Gegenstand pressen, damit möglichst viel Flüssigkeit herausläuft. So wird er später knuspriger.","Tofu in Würfel von ca. 2 cm schneiden und mit Salz, Pfeffer, Knoblauchpulver und Paprikapulver würzen."]},{"n":"02","title":"NUDELN & GEMÜSE","text":["Einen Topf mit Salzwasser zum Kochen bringen, die Nudeln nach Packungsanleitung kochen und abgiessen.","Währenddessen das Gemüse waschen und klein schneiden: Brokkoli in kleine Röschen, Karotten in dünne Scheiben, Peperoni in Streifen.","Knoblauch und Ingwer schälen und fein hacken."]},{"n":"03","title":"ANBRATEN","text":["Eine Pfanne bei mittlerer bis hoher Hitze erhitzen. Den Tofu hineingeben und unter gelegentlichem Wenden knusprig anbraten, bis er auf allen Seiten goldbraun ist.","Gemüse dazugeben und mitbraten, bis es leicht weich, aber noch bissfest ist."]},{"n":"04","title":"SAUCE & ABFÜLLEN","text":["Erdnussbutter, Sojasauce, Limettensaft, Knoblauch, Ingwer und etwas Wasser in einer Schüssel zu einer cremigen Sauce verrühren. Wasser nach und nach dazugeben, bis die Sauce die gewünschte Konsistenz hat.","Tofu, Gemüse und Sauce in der Pfanne kurz vermengen.","In Boxen portionieren, die Nudeln dabei neben die Tofu-Gemüse-Mischung legen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Alles vollständig abkühlen lassen, Nudeln neben der Tofu-Gemüse-Mischung in Behälter füllen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle oder in der Pfanne erhitzen, bis sie durch und durch heiss ist. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":4,"img":{"gericht":"img/r16-gericht.jpg","zutaten":"img/r16-zutaten.jpg"}},{"id":17,"page":40,"title":"Chickpea Taco Bowl","subtitle":"Bunte Bowl mit Couscous, Kichererbsen und schwarzen Bohnen","category":"Hauptgericht","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 40 Min."},{"label":"Rösten","value":"15-20 Min. im Ofen bei 200 °C"},{"label":"Mealprep","value":"Für den Kühlschrank und den Gefrierschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["2 Dosen Kichererbsen","2 Dosen schwarze Bohnen","250 g Couscous","200 g Mais","200 g Peperoni, gewürfelt","150 g rote Zwiebel","Saft von 1 Limette","Taco-Gewürz: 2 TL Paprikapulver, 2 TL Kreuzkümmel, 1 TL Knoblauchpulver, 1 TL Zwiebelpulver, ½ TL Chilipulver, Salz & Pfeffer","Limetten-Joghurt (optional): 200 g Skyr oder griechischer Joghurt, Saft von ½ Limette, Salz & Pfeffer"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"680","protein":"29 g","fett":"18 g","kh":"101 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Backblech mit Backpapier, Sieb, grosse Schüssel, Topf, kleine Schüssel, Schneidebrett und Messer bereitstellen.","Kichererbsen und schwarze Bohnen in einem Sieb unter kaltem Wasser gründlich abspülen und gut abtropfen lassen. Die Kichererbsen anschliessend mit einem sauberen Küchentuch trocken tupfen, damit sie später knusprig werden.","Peperoni in kleine Würfel (ca. 1 cm) schneiden, rote Zwiebel schälen und fein würfeln. Mais abtropfen lassen."]},{"n":"02","title":"KICHERERBSEN RÖSTEN","text":["Backofen oder Airfryer auf 200 °C vorheizen. Alle Gewürze für das Taco-Gewürz in der kleinen Schüssel vermischen und in zwei gleich grosse Hälften teilen.","Die trockenen Kichererbsen in der grossen Schüssel mit der Hälfte der Gewürzmischung vermengen, bis alle gleichmässig bedeckt sind.","In einer Schicht auf dem Backblech 15-20 Minuten rösten, nach der Hälfte einmal schütteln. Fertig, wenn sie goldbraun und knusprig sind."]},{"n":"03","title":"BOHNEN, COUSCOUS & SAUCE","text":["Während die Kichererbsen im Ofen sind: Die schwarzen Bohnen mit der restlichen Gewürzmischung im Topf bei mittlerer Hitze 4-5 Minuten unter Rühren erwärmen. Den Saft von 1 Limette darüber geben und kurz durchrühren.","Couscous erst jetzt nach Packungsanleitung zubereiten: mit heissem Wasser übergiessen, zugedeckt quellen lassen und mit einer Gabel auflockern, bis keine Klumpen mehr da sind.","Für die optionale Joghurtsauce Skyr oder griechischen Joghurt mit dem Saft von ½ Limette, Salz und Pfeffer glattrühren und abschmecken."]},{"n":"04","title":"ANRICHTEN & VERPACKEN","text":["Den Couscous gleichmässig auf 4 Mealprep-Boxen verteilen.","Kichererbsen, Bohnen, Mais, Peperoni und rote Zwiebel in getrennten Häufchen darauf anrichten.","Die Joghurtsauce in einem separaten Behälter aufbewahren oder erst beim Essen dazugeben, damit die Bowl nicht durchweicht."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Alle Komponenten vollständig abkühlen lassen, Boxen verschliessen und je nach Verzehrdatum in den Kühlschrank oder Gefrierschrank stellen.","label2":"Aufwärmen","text2":"Eine Portion in der Mikrowelle erhitzen, bis sie durch und durch heiss ist. Joghurtsauce erst nach dem Aufwärmen dazugeben. Gefrorene Portionen vorher im Kühlschrank auftauen lassen."},"stars":3.5,"img":{"gericht":"img/r17-gericht.jpg","zutaten":"img/r17-zutaten.jpg"}},{"id":18,"page":42,"title":"Pouletchips","subtitle":"Knusprige Chips aus Pouletbrust","category":"Dessert & Snack","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 60 Min."},{"label":"Backen","value":"35 + 15 Min. bei 180 °C Umluft"},{"label":"Mealprep","value":"Luftdicht verpackt im Kühlschrank"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["300 g Pouletbrust","1 TL Backpulver","½ TL Salz","1 Prise Pfeffer","1 TL Paprikapulver","½ TL Knoblauchpulver oder 1 kleine Knoblauchzehe","1 TL Olivenöl","Chili (optional)"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"100","protein":"17 g","fett":"3 g","kh":"<1 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen Mixer, ein Backblech, 2 Bogen Backpapier, einen Teigschaber und ein Abkühlgitter bereitstellen.","Backofen auf 180 °C Umluft vorheizen.","Pouletbrust mit Küchenpapier trocken tupfen und grob in Stücke schneiden, damit der Mixer leichtes Spiel hat."]},{"n":"02","title":"MASSE MIXEN","text":["Pouletbrust zusammen mit Backpulver, Salz, Pfeffer, Paprikapulver, Knoblauch, Olivenöl und optional Chili in den Mixer geben.","Alles zu einer möglichst homogenen Masse mixen. Zwischendurch die Seiten mit dem Teigschaber abstreifen, bis keine groben Stücke mehr zu sehen sind."]},{"n":"03","title":"AUSSTREICHEN","text":["Die Masse auf ein mit Backpapier belegtes Backblech geben und mit einem zweiten Backpapier abdecken.","Durch das Papier hindurch 2 bis 3 mm dünn und gleichmässig ausstreichen. Die Masse klebt stark, deshalb werden die Chips nicht ganz flach, sehen aber trotzdem gut aus.","Das obere Backpapier vorsichtig entfernen."]},{"n":"04","title":"BACKEN & ABKÜHLEN","text":["Die Masse 35 Minuten bei 180 °C Umluft backen. Herausnehmen und in Chipsform schneiden oder brechen.","Die Chips wenden und weitere 15 Minuten backen, bis sie trocken und knusprig sind. Dünne oder bereits dunkle Stücke früher herausnehmen.","Auf einem Gitter vollständig abkühlen lassen. Beim Abkühlen werden sie noch fester und knuspriger."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Die vollständig abgekühlten Chips in 4 gleich grosse Portionen aufteilen und luftdicht verpacken. Im Kühlschrank aufbewahren.","label2":"Servieren","text2":"Kein Aufwärmen nötig. Die Chips kalt aus der Dose oder dem Behälter essen."},"stars":4,"img":{"gericht":"img/r18-gericht.jpg","zutaten":"img/r18-zutaten.jpg","box":"img/r18-box.jpg"}},{"id":19,"page":44,"title":"Protein-Powerballs Dunkel","subtitle":"Schokoladige Energiekugeln mit Datteln, Mandeln und Kokos","category":"Dessert & Snack","info":[{"label":"Portionen","value":"4 Portionen à 3 Bälle"},{"label":"Zeit","value":"ca. 20 Min."},{"label":"Mixen","value":"Alles zu einer klebrigen Masse mixen"},{"label":"Mealprep","value":"Mind. 30 Min. kühlen, im Kühlschrank lagern"}],"yield_":"für 12 Bälle","ingredients":[{"title":null,"items":["30 g Mandeln","20 g Mandeln, geschält","100 g Datteln, entsteint","50 g Cranberries","60 g Vanille-Whey","1 EL Kakaopulver","¼ TL Zimt","1 EL Kokosöl","1 EL Ahornsirup","50 g Kokosraspel"]}],"macroLabel":"Makros pro Portion (3 Bälle)","macros":{"kcal":"233","protein":"16 g","fett":"8 g","kh":"28 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, einen Mixer, einen Teigschaber, einen flachen Teller und einen weiteren Teller oder ein Brett zum Ablegen der fertigen Kugeln bereitstellen.","Die Zutaten abwägen. Die Datteln auf Kerne prüfen, falls nötig noch entsteinen.","Die 50 g Kokosraspel aufteilen: 30 g kommen in die Masse, 20 g zum Wenden der Kugeln."]},{"n":"02","title":"MIXEN","text":["Beide Sorten Mandeln in den Mixer geben und fein zerkleinern.","Datteln, Cranberries, Vanille-Whey, Kakaopulver, Zimt, Kokosöl, Ahornsirup und 30 g Kokosraspel dazugeben.","Alles zu einer klebrigen, gleichmässigen Masse mixen. Zwischendurch die Ränder mit dem Teigschaber abstreifen. Ist die Masse zu trocken, 1-2 EL Wasser hinzufügen und nochmals mixen."]},{"n":"03","title":"KUGELN FORMEN","text":["Die restlichen 20 g Kokosraspel auf einen flachen Teller geben.","Aus der Masse 12 gleich grosse Kugeln formen. Die Kugeln lassen sich besser rollen, wenn die Hände leicht feucht sind.","Bei Problemen beim Formen die Masse zuerst 20 Minuten in den Kühlschrank stellen.","Die Kugeln im Kokosraspel wenden, bis sie rundherum bedeckt sind."]},{"n":"04","title":"KALTSTELLEN","text":["Die Kugeln auf einen Teller legen und für mindestens 30 Minuten im Kühlschrank kaltstellen, bis sie fest geworden sind.","Pro Portion 3 Kugeln abzählen und in 4 Behälter füllen."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Die Powerballs in 4 Portionen zu je 3 Kugeln aufteilen, in verschlossenen Behältern im Kühlschrank aufbewahren.","label2":"Servieren","text2":"Kalt aus dem Kühlschrank essen. Kein Aufwärmen nötig."},"stars":4,"img":{"gericht":"img/r19-gericht.jpg","zutaten":"img/r19-zutaten.jpg"}},{"id":20,"page":46,"title":"Protein Lotus Cheesecake Cups","subtitle":"Cremiges Dessert im Glas mit Biscoff-Crunch","category":"Dessert & Snack","info":[{"label":"Portionen","value":"4 Portionen"},{"label":"Zeit","value":"ca. 30 Min."},{"label":"Rühren","value":"Quarkcreme glatt verrühren"},{"label":"Mealprep","value":"Mind. 2 Std. kühlen, im Kühlschrank lagern"}],"yield_":"für 4 Portionen","ingredients":[{"title":null,"items":["400 g Magerquark","250 g Frischkäse Light","40 g Vanille-Proteinpulver","100 g Lotus Biscoff Creme","50 g Lotus Biscoff Creme zum Darübergeben","80 g Lotus Biscoff Kekse","100 g Beeren (optional)"]}],"macroLabel":"Makros pro Portion","macros":{"kcal":"460","protein":"25 g","fett":"22 g","kh":"45 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, eine grosse Schüssel, einen Löffel oder Schneebesen, einen kleinen Topf oder eine mikrowellengeeignete Schale und 4 Gläser oder Meal-Prep-Behälter bereitstellen.","Beeren waschen und gut abtropfen lassen.","Biscoff Creme abwägen: 100 g für die Creme und 50 g zum Darübergeben separat bereitstellen."]},{"n":"02","title":"QUARKCREME","text":["Magerquark, Frischkäse Light und Vanille-Proteinpulver in der Schüssel 1-2 Minuten glatt verrühren, bis keine Klümpchen mehr zu sehen sind.","Die 100 g Lotus Biscoff Creme kurz erwärmen (Mikrowelle ca. 15-20 Sekunden oder im Wasserbad), damit sie etwas flüssiger wird.","Die warme Creme unter die Quarkmasse rühren, bis eine gleichmässige Masse entsteht."]},{"n":"03","title":"KEKSBODEN & SCHICHTEN","text":["Die Lotus Kekse in einen Beutel geben und mit einem Nudelholz grob zerbröseln. Einen kleinen Teil für das Topping zur Seite legen.","Die Keksbrösel gleichmässig auf die 4 Gläser verteilen und leicht andrücken.","Die Cheesecake-Creme darübergeben und mit einem Löffel glatt streichen."]},{"n":"04","title":"GARNIEREN & KÜHLEN","text":["Die restlichen 50 g Lotus Creme schmelzen und gleichmässig über die Cups geben.","Mit den Beeren garnieren und, falls vorhanden, die übrigen Keksbrösel darüberstreuen.","Die Cups für mindestens 2 Stunden im Kühlschrank kaltstellen, bis die Creme fest geworden ist."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Abgedeckt im Kühlschrank lagern. Am besten innerhalb von 3 Tagen essen. Beeren und Keksbrösel erst kurz vor dem Essen darübergeben, damit sie knusprig bleiben.","label2":"Servieren","text2":"Gekühlt direkt aus dem Kühlschrank geniessen. Nicht aufwärmen."},"stars":4.5,"img":{"gericht":"img/r20-gericht.jpg","zutaten":"img/r20-zutaten.jpg","box":"img/r20-box.jpg"}},{"id":21,"page":48,"title":"High-Protein-Bananenbrot","subtitle":"Saftiger Protein-Snack mit Schokostängeli","category":"Dessert & Snack","info":[{"label":"Portionen","value":"10 Stücke = 5 Portionen"},{"label":"Zeit","value":"ca. 75 Min."},{"label":"Backen","value":"55-60 Min. bei 180 °C"},{"label":"Mealprep","value":"3 Tage im Kühlschrank, einfrierbar"}],"yield_":"für 10 Stücke","ingredients":[{"title":null,"items":["3 reife Bananen","2 Eier","250 g Skyr Natur","30 ml neutrales Öl","40-50 g brauner Zucker","200 g Mehl","60 g Proteinpulver Vanille (oder Schoko oder neutral, je nach Präferenz)","10 g Backpulver","1 Prise Salz","½ TL Zimt","1 TL Vanilleextrakt oder 1 Vanilleschote","6 Schokostängeli","etwas Butter oder Öl für die Form"]}],"macroLabel":"Makros pro Portion (2 Stücke)","macros":{"kcal":"468","protein":"23 g","fett":"13 g","kh":"66 g"},"steps":[{"n":"01","title":"VORBEREITEN","text":["Hände waschen. Alle Zutaten, eine grosse Schüssel, Gabel, Schneebesen, Teigschaber und eine Kastenform bereitstellen.","Ofen auf 180 °C Ober-/Unterhitze oder 160 °C Umluft vorheizen. Kastenform mit Butter oder Öl einfetten oder mit Backpapier auslegen. Das Papier an den langen Seiten überstehen lassen, dann lässt sich das Brot später leicht herausheben.","Bananen schälen, in die Schüssel geben und mit der Gabel zu einem feinen Brei zerdrücken. Je reifer die Bananen sind, desto süsser und saftiger wird das Brot."]},{"n":"02","title":"TEIG RÜHREN","text":["Eier, Skyr, Öl, braunen Zucker und Vanilleextrakt zum Bananenbrei geben. Mit dem Schneebesen 1-2 Minuten rühren, bis eine glatte, gleichmässige Masse entsteht.","Mehl, Proteinpulver, Backpulver, Salz und Zimt dazugeben. Mit dem Teigschaber nur so lange unterheben, bis kein trockenes Mehl mehr zu sehen ist. Nicht zu lange rühren, sonst wird das Brot zäh."]},{"n":"03","title":"FORM FÜLLEN","text":["Die Hälfte des Teigs in die vorbereitete Form geben und mit dem Teigschäber glatt streichen.","Die Schokostängeli gleichmässig der Länge nach auf dem Teig verteilen.","Mit dem restlichen Teig bedecken und die Oberfläche glatt streichen, damit das Brot gleichmässig aufgeht."]},{"n":"04","title":"BACKEN & ABKÜHLEN","text":["Die Form in die Mitte des Ofens schieben und 55-60 Minuten backen.","Nach etwa 50 Minuten mit einem Holzstäbchen in die Mitte stechen. Bleibt kein flüssiger Teig daran kleben, ist das Brot fertig. Sonst noch einige Minuten weiterbacken und erneut prüfen.","Das Brot 10 Minuten in der Form ruhen lassen, dann herausheben und vollständig abkühlen lassen.","Erst danach in 10 gleich dicke Stücke schneiden."]}],"mealprep":{"title":"Meal-Prep & Aufwärmen","store":"Das Bananenbrot ist im Kühlschrank 3 Tage haltbar. Einzelne Stücke können eingefroren und bei Bedarf aufgetaut werden.","label2":"Aufwärmen","text2":"Gefrorene Stücke über Nacht im Kühlschrank oder bei Raumtemperatur auftauen lassen."},"stars":3.5,"img":{"gericht":"img/r21-gericht.jpg","zutaten":"img/r21-zutaten.jpg","box":"img/r21-box.jpg"}}];
+
+</script>
+<script>
+(function () {
+  "use strict";
+  const app = document.getElementById("app");
+  const CAT = { "Frühstück": "fr", "Hauptgericht": "hg", "Dessert & Snack": "sn" };
+  const CAT_LABEL = { fr: "Frühstück", hg: "Hauptgerichte", sn: "Snacks & Desserts" };
+  const num = s => parseFloat(String(s).replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
+  RECIPES.forEach(r => {
+    r.cat = CAT[r.category] || "hg";
+    r.p = num(r.macros.protein);
+    r.kcal = num(r.macros.kcal.replace("'", ""));
+    r.ratio = r.p / r.kcal * 100;
+  });
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("hpmp:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("hpmp:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  const STAR_FULL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  const STAR_HALF = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="h"><rect width="12" height="24"/></clipPath></defs><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/><path clip-path="url(#h)" fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  const STAR_EMPTY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+  function stars(v, big) {
+    let h = "";
+    for (let i = 1; i <= 5; i++) h += v >= i ? STAR_FULL : v >= i - .5 ? STAR_HALF : STAR_EMPTY;
+    const label = String(v).replace(".", ",") + " von 5 Sternen";
+    return `<span class="stars${big ? " big" : ""}" role="img" aria-label="${label}" title="${label}">${h}</span>`;
+  }
+
+  /* ---------- Mengen umrechnen ---------- */
+  const FRAC = { "½": .5, "¼": .25, "¾": .75 };
+  function fmt(n) {
+    if (n >= 20) return String(Math.round(n / 5) * 5);
+    if (n >= 10) return String(Math.round(n));
+    const r = Math.round(n * 4) / 4;
+    const whole = Math.floor(r), rest = r - whole;
+    const fr = rest === .5 ? "½" : rest === .25 ? "¼" : rest === .75 ? "¾" : "";
+    return (whole ? String(whole) : "") + fr || "¼";
+  }
+  function scaleText(s, f) {
+    if (f === 1) return s;
+    return s.replace(/(\d+(?:[.,]\d+)?|[½¼¾])(?:\s?-\s?(\d+(?:[.,]\d+)?))?(?=\s|$|[^\d:])/g, (m, a, b) => {
+      const va = FRAC[a] != null ? FRAC[a] : parseFloat(a.replace(",", "."));
+      if (b) return fmt(va * f) + "-" + fmt(parseFloat(b.replace(",", ".")) * f);
+      return fmt(va * f);
+    });
+  }
+
+  /* ---------- Ansichten ---------- */
+  let state = {
+    cat: store.get("cat", "alle"),
+    sort: store.get("sort", "buch"),
+    q: ""
+  };
+
+  function card(r) {
+    return `<a class="card k-${r.cat}" href="#rezept-${r.id}">
+      <div class="ph">${r.img.gericht ? `<img src="${r.img.gericht}" alt="${esc(r.title)}" loading="lazy" width="900" height="1200">` : ""}
+        <span class="tag">${esc(r.category)}</span></div>
+      <div class="body">
+        <h3>${esc(r.title)}</h3>
+        ${stars(r.stars)}
+        <div class="meta num"><span><b>${esc(r.macros.protein)}</b> Protein</span><span>${esc(r.macros.kcal)} kcal</span></div>
+      </div></a>`;
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    let list = RECIPES.filter(r => state.cat === "alle" || r.cat === state.cat);
+    if (q) list = list.filter(r => (r.title + " " + r.subtitle + " " + r.ingredients.map(g => g.items.join(" ")).join(" ")).toLowerCase().includes(q));
+    const s = state.sort;
+    list = list.slice();
+    if (s === "protein") list.sort((a, b) => b.p - a.p);
+    if (s === "ratio") list.sort((a, b) => b.ratio - a.ratio);
+    if (s === "kcal") list.sort((a, b) => a.kcal - b.kcal);
+    if (s === "sterne") list.sort((a, b) => b.stars - a.stars || b.p - a.p);
+    return list;
+  }
+
+  function renderGrid() {
+    const list = filtered();
+    const grid = document.getElementById("grid");
+    const note = document.getElementById("count");
+    if (!grid) return;
+    grid.innerHTML = list.length ? list.map(card).join("") : "";
+    document.getElementById("none").hidden = list.length > 0;
+    note.textContent = list.length === 1 ? "1 Rezept" : list.length + " Rezepte";
+    document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+  }
+
+  function viewHome() {
+    const n = c => RECIPES.filter(r => r.cat === c).length;
+    app.innerHTML = `<div class="view">
+      <section class="cover" aria-labelledby="t">
+        <div class="cover-top"><span>Maturaarbeit 2026</span><span>Tim Bürgisser</span></div>
+        <hr class="rule">
+        <h1 id="t">High-Protein-<br>Meal-Prep</h1>
+        <p class="lead">21 Rezepte zum Vorbereiten und Mitnehmen</p>
+        <div>
+          <div class="strip">
+            <img src="img/cover-1.jpg" alt="Chorizo-Ei-Muffin" width="700" height="933">
+            <img src="img/cover-2.jpg" alt="Pouletchips mit Dip" width="700" height="933">
+            <img src="img/cover-3.jpg" alt="Lotus Cheesecake Cup" width="700" height="933">
+          </div>
+          <div class="counts">
+            <button class="c-fr" data-jump="fr"><b>${n("fr")}</b><span>Frühstücksrezepte</span></button>
+            <button class="c-hg" data-jump="hg"><b>${n("hg")}</b><span>Hauptgerichte</span></button>
+            <button class="c-sn" data-jump="sn"><b>${n("sn")}</b><span>Snacks &amp; Desserts</span></button>
+          </div>
+        </div>
+        <div class="author">
+          <p>Für alle, die sich proteinreich ernähren möchten, aber wenig Zeit zum täglichen Kochen haben: einmal kochen, mehrere Portionen geniessen. Jedes Rezept liefert rund 30 g Protein pro Portion.</p>
+          <a href="#vorwort" class="eyebrow">Zum Vorwort →</a>
+        </div>
+      </section>
+
+      <section class="section-head" id="rezepte" aria-labelledby="rz">
+        <h2 id="rz">Alle Rezepte</h2>
+        <div class="tools">
+          <div class="chips" role="group" aria-label="Kategorie">
+            <button class="chip" data-cat="alle">Alle</button>
+            <button class="chip" data-cat="fr"><span class="dot" style="background:var(--fr)"></span>Frühstück</button>
+            <button class="chip" data-cat="hg"><span class="dot" style="background:var(--hg)"></span>Hauptgerichte</button>
+            <button class="chip" data-cat="sn"><span class="dot" style="background:var(--sn)"></span>Snacks &amp; Desserts</button>
+          </div>
+          <label class="field grow" for="sort">Sortieren
+            <select id="sort">
+              <option value="buch">wie im Buch</option>
+              <option value="protein">meistes Protein</option>
+              <option value="ratio">Protein pro kcal</option>
+              <option value="kcal">wenigste kcal</option>
+              <option value="sterne">beste Bewertung</option>
+            </select></label>
+          <label class="field" for="q"><span class="sr">Suchen</span>
+            <input id="q" type="search" placeholder="Zutat oder Gericht …" autocomplete="off"></label>
+        </div>
+        <p class="result-note" id="count" aria-live="polite"></p>
+      </section>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="none" hidden>Kein Rezept passt zur Suche. Versuch es mit einer anderen Zutat, zum Beispiel «Poulet» oder «Skyr».</p>
+    </div>`;
+    const sel = document.getElementById("sort");
+    sel.value = state.sort;
+    sel.addEventListener("change", () => { state.sort = sel.value; store.set("sort", state.sort); renderGrid(); });
+    const q = document.getElementById("q");
+    q.value = state.q;
+    q.addEventListener("input", () => { state.q = q.value; renderGrid(); });
+    app.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => { state.cat = b.dataset.cat; store.set("cat", state.cat); renderGrid(); }));
+    app.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+      state.cat = b.dataset.jump; store.set("cat", state.cat); renderGrid();
+      document.getElementById("rezepte").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
+    renderGrid();
+  }
+
+  function viewOverview() {
+    const groups = ["fr", "hg", "sn"].map(c => {
+      const rows = RECIPES.filter(r => r.cat === c).map(r => `<tr class="k-${r.cat}">
+        <td class="catbar" aria-hidden="true"></td>
+        <td><a href="#rezept-${r.id}">${esc(r.title)}</a></td>
+        <td>${stars(r.stars)}</td>
+        <td class="r num">${esc(r.macros.protein)}</td>
+        <td class="r num">${esc(r.macros.kcal)}</td>
+        <td class="r num">${r.ratio.toFixed(1).replace(".", ",")} g</td>
+        <td class="r num">${r.page}</td></tr>`).join("");
+      return `<tr><th colspan="7" style="padding-top:18px">${CAT_LABEL[c]}</th></tr>${rows}`;
+    }).join("");
+    app.innerHTML = `<div class="view">
+      <div class="page-title"><span class="eyebrow">Inhalt</span><h1>Übersicht</h1></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th class="catbar" aria-hidden="true" style="background:transparent"></th><th>Rezept</th><th>Bewertung</th><th class="r">Protein</th><th class="r">kcal</th><th class="r">Protein / 100 kcal</th><th class="r">Buchseite</th></tr></thead>
+        <tbody>${groups}</tbody></table></div>
+      <p class="note">Protein und Energie pro Portion, beim Chorizo-Ei-Muffin pro Muffin. Innerhalb jeder Kategorie nach Protein pro Kalorie sortiert (höchstes Verhältnis zuerst), wie im Inhaltsverzeichnis des Buchs.</p>
+    </div>`;
+  }
+
+  let wakeLock = null;
+  async function setWake(on) {
+    try {
+      if (on && "wakeLock" in navigator) { wakeLock = await navigator.wakeLock.request("screen"); return true; }
+      if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { return false; }
+    return !on;
+  }
+
+  function viewRecipe(id) {
+    const r = RECIPES.find(x => x.id === id);
+    if (!r) return viewHome();
+    const i = RECIPES.indexOf(r);
+    const prev = RECIPES[i - 1], next = RECIPES[i + 1];
+    const doneKey = "done-" + r.id;
+    const done = store.get(doneKey, {});
+    let factor = 1;
+
+    const ingHTML = () => r.ingredients.map((g, gi) => `${g.title ? `<h3>${esc(g.title)}</h3>` : ""}
+      <ul class="checklist">${g.items.map((it, ii) => {
+        const k = "i" + gi + "-" + ii;
+        return `<li><label><input type="checkbox" id="${r.id}-${k}" data-k="${k}" ${done[k] ? "checked" : ""}><span>${esc(scaleText(it, factor))}</span></label></li>`;
+      }).join("")}</ul>`).join("");
+
+    const m = r.macros;
+    app.innerHTML = `<article class="view k-${r.cat}">
+      <div class="crumbs"><a href="#">← Alle Rezepte</a><span class="eyebrow">Buchseite ${r.page}-${r.page + 1}</span></div>
+      <div class="r-hero">${r.img.zutaten ? `<img src="${r.img.zutaten}" alt="Zutaten für ${esc(r.title)}" width="1100" height="825">` : ""}<span class="tag">${esc(r.category)}</span></div>
+      <header class="r-title">
+        <div class="row"><h1>${esc(r.title)}</h1>${stars(r.stars, true)}</div>
+        <p class="sub">${esc(r.subtitle)}</p>
+      </header>
+      <div class="info">${r.info.map(x => `<div><span class="eyebrow">${esc(x.label === "Mealprep" ? "Meal-Prep" : x.label)}</span><p>${esc(x.value)}</p></div>`).join("")}</div>
+
+      <div class="r-main">
+        <section class="ingr" aria-labelledby="zt">
+          <div class="ingr-head"><h2 id="zt">Zutaten</h2>
+            <div class="scale" role="group" aria-label="Menge umrechnen">
+              <button data-f="0.5">½×</button><button data-f="1" aria-pressed="true">1×</button><button data-f="2">2×</button><button data-f="3">3×</button>
+            </div></div>
+          <p class="yield" id="yield">${esc(r.yield_)}</p>
+          <div id="ing">${ingHTML()}</div>
+          <p class="scaled-note" id="snote" hidden>Mengen umgerechnet und gerundet. Gewürze nach Geschmack anpassen.</p>
+        </section>
+        <aside class="side">
+          ${r.img.gericht ? `<img class="dish" src="${r.img.gericht}" alt="${esc(r.title)}, fertig angerichtet" width="900" height="1200">` : ""}
+          <div class="macros">
+            <span class="eyebrow">${esc(r.macroLabel)}</span>
+            <dl class="num">
+              <div><dt>kcal</dt><dd>${esc(m.kcal)}</dd></div>
+              <div><dt>Protein</dt><dd>${esc(m.protein)}</dd></div>
+              <div><dt>Fett</dt><dd>${esc(m.fett)}</dd></div>
+              <div><dt>Kohlenhydrate</dt><dd>${esc(m.kh)}</dd></div>
+            </dl>
+            <p class="ratio num">${r.ratio.toFixed(1).replace(".", ",")} g Protein pro 100 kcal</p>
+          </div>
+        </aside>
+      </div>
+
+      <section aria-labelledby="ab" style="display:grid;gap:4px">
+        <div class="steps-head"><div><span class="eyebrow">Ablauf</span><h2 id="ab">${esc(r.title)}</h2></div>
+          <label class="wake" for="wake"><input type="checkbox" id="wake"> Bildschirm beim Kochen anlassen</label></div>
+        <ol class="steps">${r.steps.map((s, si) => `<li class="step${done["s" + si] ? " is-done" : ""}">
+            <span class="n num">${s.n}</span><h3>${esc(s.title)}</h3>
+            <ul>${s.text.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+            <label class="done" for="${r.id}-s${si}"><input type="checkbox" id="${r.id}-s${si}" data-k="s${si}" ${done["s" + si] ? "checked" : ""}> Schritt erledigt</label>
+          </li>`).join("")}</ol>
+      </section>
+
+      <section class="mp${r.img.box ? "" : " noimg"}" aria-labelledby="mp">
+        ${r.img.box ? `<img src="${r.img.box}" alt="Meal-Prep-Behälter: ${esc(r.title)}" loading="lazy" width="600" height="800">` : ""}
+        <div><h2 id="mp">${esc(r.mealprep.title)}</h2><p>${esc(r.mealprep.store)}</p></div>
+        <div><h3>${esc(r.mealprep.label2)}</h3><p>${esc(r.mealprep.text2)}</p></div>
+      </section>
+
+      <nav class="pager" aria-label="Weitere Rezepte">
+        ${prev ? `<a href="#rezept-${prev.id}"><span class="eyebrow">← Vorheriges</span><b>${esc(prev.title)}</b></a>` : `<a href="#vorwort"><span class="eyebrow">← Zurück</span><b>Vorwort</b></a>`}
+        ${next ? `<a class="next" href="#rezept-${next.id}"><span class="eyebrow">Nächstes →</span><b>${esc(next.title)}</b></a>` : `<a class="next" href="#"><span class="eyebrow">Fertig →</span><b>Alle Rezepte</b></a>`}
+      </nav>
+    </article>`;
+
+    app.addEventListener("change", onCheck);
+    function onCheck(e) {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (!k) return;
+      done[k] = e.target.checked;
+      store.set(doneKey, done);
+      if (k[0] === "s") e.target.closest(".step").classList.toggle("is-done", e.target.checked);
+    }
+    currentCleanup = () => { app.removeEventListener("change", onCheck); setWake(false); };
+
+    app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+      factor = parseFloat(b.dataset.f);
+      app.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      document.getElementById("ing").innerHTML = ingHTML();
+      document.getElementById("yield").textContent = factor === 1 ? r.yield_ : scaleText(r.yield_, factor);
+      document.getElementById("snote").hidden = factor === 1;
+    }));
+    const wake = document.getElementById("wake");
+    if (!("wakeLock" in navigator)) wake.closest("label").hidden = true;
+    wake.addEventListener("change", async () => {
+      const ok = await setWake(wake.checked);
+      if (wake.checked && !ok) wake.checked = false;
+    });
+  }
+
+  function viewTheory() {
+    app.innerHTML = `<div class="view">
+      <div class="page-title"><span class="eyebrow">Theorie</span><h1>Protein, Kohlenhydrate, Fette und Meal-Prep</h1></div>
+
+      <section class="t-block" aria-labelledby="t1">
+        <h2 id="t1">Proteine</h2>
+        <div class="prose"><p>Proteine sind Baustoffe für Muskeln, Organe und Blut. Sie liefern Aminosäuren für Zellen, Gewebe, Enzyme, Hormone und Antikörper und dazu etwa 4 kcal pro Gramm. Von den 20 Aminosäuren, die menschliche Proteine aufbauen, sind neun unentbehrlich: Der Körper kann sie nicht selbst herstellen, sie müssen über die Nahrung kommen.</p></div>
+        <div class="figures num">
+          <div><b>0,83 g</b><span>pro kg Körpergewicht und Tag</span><small>Referenzwert, 18 bis 65 Jahre</small></div>
+          <div><b>1,2-2,0 g</b><span>pro kg Körpergewicht und Tag</span><small>DGE, über 5 h Sport pro Woche</small></div>
+          <div class="hl"><b>1,6 g</b><span>pro kg Körpergewicht und Tag</span><small>Orientierungswert im Kochbuch</small></div>
+        </div>
+        <div class="calc" aria-labelledby="calc-h">
+          <h3 id="calc-h">Wie viel Protein brauchst du?</h3>
+          <div class="row">
+            <label for="kg">Körpergewicht <input id="kg" type="number" min="30" max="200" step="1" value="73"> kg</label>
+            <label for="fac">Wert
+              <select id="fac" class="num" style="border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--card)">
+                <option value="0.83">0,83 g/kg (Referenz)</option>
+                <option value="1.2">1,2 g/kg (Sport, unten)</option>
+                <option value="1.6" selected>1,6 g/kg (Kochbuch)</option>
+                <option value="2.0">2,0 g/kg (Sport, oben)</option>
+              </select></label>
+          </div>
+          <div class="out num">
+            <div><output id="o-day" for="kg fac">117 g</output><span>Protein pro Tag</span></div>
+            <div><output id="o-meal" for="kg fac">29-39 g</output><span>pro Mahlzeit bei 3-4 Mahlzeiten</span></div>
+          </div>
+        </div>
+        <div class="t-cols">
+          <div><h3>Orientierungswert und Verteilung</h3><p>Der Wert von 1,6 g liegt in der Mitte des DGE-Bereichs. Laut Morton et al. steigert mehr Protein den Zuwachs an fettfreier Körpermasse bei Krafttraining nicht weiter. Verteilt wird auf drei bis vier Mahlzeiten (DGE), pro Mahlzeit nennt die ISSN 20 bis 40 g. Für eine Hauptmahlzeit gilt daher ein Richtwert von etwa 30 g Protein pro Portion.</p></div>
+          <div><h3>Proteinqualität</h3><ul>
+            <li>Tierische Proteine gelten als hochwertiger: mehr unentbehrliche Aminosäuren und bessere Verdaulichkeit (gemessen am DIAAS).</li>
+            <li>Pflanzliche Proteine lassen sich aufwerten, zum Beispiel Hülsenfrüchte mit Getreide.</li>
+            <li>Die DGE sieht keinen klaren Vorteil tierischer Proteine. Hülsenfrüchte, Nüsse und Samen können den Bedarf decken (Mariotti und Gardner).</li></ul></div>
+          <div><h3>Für die Rezepte</h3><p>Jedes Rezept liefert etwa 30 g Protein pro Portion (Spanne 20 bis 40 g). Tierische und pflanzliche Quellen werden kombiniert, damit sich ihre Aminosäuren ergänzen. Wer weniger als fünf Stunden pro Woche trainiert, isst kleinere Portionen oder plant weniger Mahlzeiten aus dem Kochbuch ein.</p></div>
+        </div>
+        <p class="src">Quellen: BZfE, DGE, Schweizer Referenzwerte (BLV), DGE Positionspapier, ISSN (Jäger et al.), Morton et al., Bundesamt für Statistik, Schoenfeld und Aragon, Moughan und Lim, Mariotti und Gardner</p>
+      </section>
+
+      <section class="t-block" aria-labelledby="t2">
+        <h2 id="t2">Kohlenhydrate und Fette</h2>
+        <div class="t-cols">
+          <div><h3>Kohlenhydrate</h3><p>Kohlenhydrate sind eine wichtige Energiequelle und liefern 4 kcal pro Gramm. Gute Quellen sind Vollkornprodukte, Gemüse, Obst, Hülsenfrüchte und Kartoffeln. Sie liefern neben Energie auch Ballaststoffe, Vitamine, Mineralstoffe und sekundäre Pflanzenstoffe. Süssigkeiten, Kuchen und Süssgetränke sind dagegen nährstoffarm. Die Schweizer Referenzwerte nennen 45 bis 60 % der Energie aus Kohlenhydraten, die DGE mehr als 50 %. Das gilt für die gesamte Ernährung, nicht für ein einzelnes Rezept.</p></div>
+          <div><h3>Fette</h3><p>Fette liefern 9 kcal pro Gramm, sind Bestandteile der Zellwände und unterstützen die Aufnahme fettlöslicher Vitamine. Bestimmte Omega-3- und Omega-6-Fettsäuren sind essenziell. Für die Menüplanung zählen vor allem die ungesättigten Fettsäuren und ihre Quellen.</p>
+            <ul style="margin-top:8px"><li>Täglich 2 bis 3 Esslöffel (20 bis 30 g) Pflanzenöl, davon mindestens die Hälfte Rapsöl.</li><li>Täglich eine Portion (20 bis 30 g) ungesalzene Nüsse, Samen oder Kerne.</li><li>Ein- bis zweimal pro Woche Fisch, bevorzugt fettreiche Sorten wie Hering, Forelle oder Lachs.</li></ul></div>
+        </div>
+        <div class="figures num">
+          <div><b>5,5-20 g</b><span>Omega-6-Fettsäuren pro Tag</span><small>Empfehlung BAG bei 2'000 kcal</small></div>
+          <div><b>1-4,4 g</b><span>Omega-3-Fettsäuren pro Tag</span><small>Empfehlung BAG bei 2'000 kcal</small></div>
+          <div><b>&lt; 10 %</b><span>gesättigte Fettsäuren</span><small>Anteil an der Energie</small></div>
+        </div>
+        <div class="t-cols">
+          <div><h3>Das Zusammenspiel bei 2'000 kcal</h3><ul>
+            <li>Protein: rund 23 % der Energie (ca. 117 g)</li>
+            <li>Fett: 20 bis 35 % der Energie (ca. 44 bis 78 g)</li>
+            <li>Kohlenhydrate: 45 bis 60 % der Energie (ca. 225 bis 300 g)</li></ul>
+            <p class="note" style="margin-top:6px">Eine Orientierung: Der Energiebedarf hängt unter anderem von Alter, Geschlecht, Körpergrösse, Körpergewicht und Aktivität ab.</p></div>
+        </div>
+        <p class="src">Quellen: DGE (Kohlenhydrate), Schweizer Referenzwerte (BLV), SGE (Nährstoffe), EEK/BAG (Fette in der Ernährung), Schweizer Ernährungsempfehlungen für Erwachsene (BLV)</p>
+      </section>
+
+      <section class="t-block" aria-labelledby="t3">
+        <h2 id="t3">Meal-Prep</h2>
+        <div class="prose"><p>Meal-Prep bedeutet, Mahlzeiten oder einzelne Bestandteile für mehrere Tage im Voraus zuzubereiten. Man kennt die Zutaten, wählt die Mahlzeiten selbst aus und muss nicht täglich neu kochen. Zudem spart man Zeit und Geld. Weil jede Portion schon abgefüllt ist, lässt sich auch die Proteinmenge im Voraus planen.</p></div>
+        <div class="figures num">
+          <div><b>5 °C</b><span>höchste Temperatur im Kühlschrank</span><small>SGE</small></div>
+          <div><b>-18 °C</b><span>höchste Temperatur im Tiefkühler</span><small>SGE</small></div>
+          <div class="hl"><b>3 Tage</b><span>Obergrenze im Kühlschrank</span><small>BfR, gilt für dieses Kochbuch</small></div>
+        </div>
+        <div class="t-cols">
+          <div><h3>Haltbarkeit und Hygiene</h3><p>Je länger Speisen aufbewahrt werden, desto grösser ist das Risiko für Keime. Die Haltbarkeit hängt von den Zutaten, der Hygiene bei der Zubereitung und der Kühlung ab. Erhitzte Gerichte eignen sich besser für Meal-Prep als Rohkost. SGE: Gemüse, Reis und Teigwaren 1 bis 2 Tage, Fleisch 2 bis 3 Tage. BfR: erhitzte Mahlzeiten 2 bis 3 Tage, Mahlzeiten mit rohen Zutaten spätestens am nächsten Tag.</p></div>
+          <div><h3>Abkühlen, einfrieren, aufwärmen</h3><ul>
+            <li>Reste rasch in flachen Gefässen abkühlen, dann in geschlossenen Behältern in den Kühlschrank stellen.</li>
+            <li>Pro Behälter nur eine Mahlzeit abfüllen, damit keine Reste erneut gekühlt werden müssen.</li>
+            <li>Zum Einfrieren portionsweise verpacken und mit dem Datum beschriften. Bei -18 °C halten sich Geflügel etwa 3 Monate und Fisch etwa 6 Monate.</li>
+            <li>Aufgetaut wird im Kühlschrank. Aufgetaute Lebensmittel nicht erneut einfrieren.</li>
+            <li>Beim Aufwärmen auf 70 °C erhitzen, mindestens 2 Minuten lang an allen Stellen der Speise.</li></ul></div>
+          <div><h3>Für dieses Kochbuch</h3><p>Alle Rezepte werden als einzelne Portionen verpackt. Es gilt die Obergrenze des BfR: höchstens 3 Tage im Kühlschrank. Wer die Portionen später essen möchte, friert sie am Tag der Zubereitung ein und stellt sie am Vorabend zum Auftauen in den Kühlschrank.</p></div>
+        </div>
+        <p class="src">Quellen: BfR (Vorkochen für mehrere Tage), SGE Merkblätter Einkauf, Transport und Aufbewahrung sowie Hygienischer Umgang mit Lebensmitteln, BLV (Hygiene im Umgang mit Lebensmitteln)</p>
+      </section>
+      <nav class="pager" aria-label="Weiter"><a href="#vorwort"><span class="eyebrow">← Zurück</span><b>Vorwort</b></a><a class="next" href="#rezept-1"><span class="eyebrow">Erstes Rezept →</span><b>${esc(RECIPES[0].title)}</b></a></nav>
+    </div>`;
+    const kg = document.getElementById("kg"), fac = document.getElementById("fac");
+    const upd = () => {
+      const w = parseFloat(kg.value), f = parseFloat(fac.value);
+      if (!(w > 0)) { document.getElementById("o-day").textContent = "–"; document.getElementById("o-meal").textContent = "–"; return; }
+      const d = Math.round(w * f);
+      document.getElementById("o-day").textContent = d + " g";
+      document.getElementById("o-meal").textContent = Math.round(d / 4) + "-" + Math.round(d / 3) + " g";
+    };
+    kg.addEventListener("input", upd); fac.addEventListener("change", upd); upd();
+  }
+
+  function viewForeword() {
+    const legend = [[1, "schmeckt nicht"], [2, "na ja"], [3, "gut geniessbar, aber etwas ganz Normales"], [4, "etwas Spezielleres und sehr gut"], [5, "so gut, dass ich es jeden zweiten Tag essen könnte"]];
+    app.innerHTML = `<div class="view">
+      <div class="page-title"><span class="eyebrow">Vorwort</span><h1>Warum dieses Kochbuch?</h1></div>
+      <div class="prose">
+        <p>Als ich mich für ein Thema für meine Maturaarbeit entscheiden musste, wusste ich schnell, dass es etwas sein sollte, das mich auch im Alltag betrifft. Ich habe mich selbst eine Zeit lang intensiv mit High-Protein-Ernährung beschäftigt. Dabei habe ich gemerkt, dass nicht das Wissen das Problem ist, sondern die Zeit. Eine proteinreiche Ernährung funktioniert nur, wenn man regelmässig und gezielt isst. Wer neben Schule, Arbeit und Training jeden Tag frisch kochen muss, hält das kaum durch.</p>
+        <p>Das geht nicht nur mir so. Ich kenne viele, die sich ausgewogener und proteinreicher ernähren möchten und genau daran scheitern. Mir ging es darum, es einfacher zu machen. Dieses Kochbuch enthält Rezepte, die sich gut vorbereiten lassen. Man kocht einmal, teilt in Portionen auf und hat für mehrere Tage ein Essen, das schmeckt und genug Protein liefert. So bleibt mehr Zeit für alles andere, und die Ernährung muss nicht jeden Tag neu geplant werden.</p>
+        <p>Die Theorie am Anfang des Buches erklärt, warum Protein wichtig ist, wie viel man ungefähr braucht und worauf man bei Kohlenhydraten, Fetten und der Haltbarkeit achten sollte. Danach folgen die Rezepte, jeweils mit einer Übersicht und einem ausführlichen Ablauf, damit auch Anfänger alles Schritt für Schritt nachkochen können.</p>
+        <h2 style="font-size:24px;margin-top:10px">Meine Bewertung</h2>
+        <p>Jedes Rezept habe ich selbst gekocht und gegessen. Danach habe ich es mit 1 bis 5 Sternen bewertet. Die Bewertung ist meine persönliche Einschätzung des Geschmacks:</p>
+      </div>
+      <div class="legend"><span class="eyebrow" style="color:inherit;opacity:.75">Die Sterne im Überblick</span>
+        <ol>${legend.map(([n, t]) => `<li>${stars(n)}<span>${t}</span></li>`).join("")}</ol></div>
+      <div class="prose">
+        <p>Der Geschmack ist natürlich subjektiv. Die Sterne sind deshalb eine Orientierung und kein Urteil. Vielleicht siehst du das bei einem Rezept ganz anders wie ich.</p>
+        <p>Noch ein Hinweis: Alle Rezepte sind auf viel Protein ausgelegt und entsprechen deshalb womöglich nicht deinen Erwartungen. Die High-Protein-Pancakes zum Beispiel schmecken nicht wie ein herkömmlicher, süsser Pancake und haben auch eine andere Konsistenz. Nimm die Namen der Gerichte deshalb nicht zu schwer und probiere sie, ohne ihnen vorher ein Label zu geben.</p>
+        <p>Ich wünsche dir viel Freude beim Kochen und Geniessen.</p>
+        <p style="font:800 22px var(--f-display)">Tim</p>
+      </div>
+      <nav class="pager" aria-label="Weiter"><a href="#"><span class="eyebrow">← Zurück</span><b>Alle Rezepte</b></a><a class="next" href="#theorie"><span class="eyebrow">Weiter →</span><b>Theorie</b></a></nav>
+    </div>`;
+  }
+
+  /* ---------- Routing ---------- */
+  let currentCleanup = null;
+  function route() {
+    if (currentCleanup) { currentCleanup(); currentCleanup = null; }
+    const h = location.hash.replace(/^#/, "");
+    let nav = "home";
+    const m = h.match(/^rezept-(\d+)$/);
+    if (m) { viewRecipe(parseInt(m[1], 10)); nav = ""; }
+    else if (h === "theorie") { viewTheory(); nav = "theorie"; }
+    else if (h === "vorwort") { viewForeword(); nav = "vorwort"; }
+    else if (h === "uebersicht") { viewOverview(); nav = "uebersicht"; }
+    else viewHome();
+    document.querySelectorAll("[data-nav]").forEach(a => { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const r = m && RECIPES.find(x => x.id === parseInt(m[1], 10));
+    document.title = r ? r.title + " · High-Protein-Meal-Prep" : "High-Protein-Meal-Prep";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
